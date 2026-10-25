@@ -19,7 +19,7 @@ Resolve the reported state before scene edits; do not repeatedly retry failures.
 Call `mixar_guide` and then its relevant topic (build, generate, characters,
 environments, materials, delivery, limits or recovery). The live guide and tool
 schemas describe the installed version. Tool prefixes depend on the host;
-discover the tools belonging to this plugin's `mixar` server.
+discover the tools belonging to this plugin's `mixar_plugin` server.
 
 Read `scene_overview`, then `scene_hierarchy` or `get_object_details` as needed.
 Each connection targets one scene tab. Separate work belongs in a tab created

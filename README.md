@@ -43,6 +43,10 @@ testing, so results come from the intended server.
 
 ## What it connects
 
+The MCP server is named `mixar_plugin` so an existing manual `mixar` server
+does not override it. Codex resolves `cwd: "./"` against the installed plugin
+root; launcher arguments remain relative to that directory.
+
 `.mcp.json` → `bin/mixar-mcp` → the app-installed
 `~/.mixar/connector/mixar-mcp` → Mixar's bundled MCP server → the local desktop
 relay → Mixar's backend and the selected scene tab.
@@ -80,7 +84,7 @@ python3.12 -m venv .venv
 .venv/bin/python scripts/build.py
 ```
 
-The build creates `dist/mixar-openai-0.1.0-macos.zip` and a SHA-256 sidecar.
+The build creates `dist/mixar-openai-0.1.1-macos.zip` and a SHA-256 sidecar.
 An explicit allowlist excludes developer scripts, tests, evidence, schemas,
 Git metadata and local configuration. No credentials or lifecycle hooks ship.
 Each archive has one plugin at its root and preserved Unix file permissions.
@@ -97,11 +101,16 @@ disposable scene tab, then removes only that tab. Inspect the saved image as
 well as the assertions. Evidence is written under ignored `evidence/` and must
 not be published blindly; it can contain local scene information.
 
-`MIXAR_MCP_LAUNCHER` and `MIXAR_MCP_DISCOVERY_DIR`, when inherited from the
-launching client, support development builds. The manifest intentionally has
+`MIXAR_MCP_LAUNCHER` and `MIXAR_MCP_DISCOVERY_DIR` support development builds
+when explicitly passed to the MCP process. Codex filters inherited variables;
+use the temporary QA installer for an isolated host test. The manifest intentionally has
 no Hermes-specific availability gates, environment interpolation or timeout
 extensions. The live smoke client uses a 610-second call timeout; the actual
 OpenAI host controls its own timeout.
+
+For the actual Codex host plus Mixar QA harness replay, see
+[scenarios/README.md](scenarios/README.md). It includes model-driven creation,
+export, independent state checks, screenshots and MCP-off write rejection.
 
 ## Platforms
 

@@ -77,11 +77,15 @@ def validate(root=ROOT):
             assert all(isinstance(case[k], str) and case[k].strip() for k in fields)
     assert not any(k in ext['review'] for k in ('test_credentials', 'reviewer_instructions'))
     mcp = json.loads((root / '.mcp.json').read_text())['mcpServers']
-    assert list(mcp) == ['mixar'] and mcp['mixar']['type'] == 'stdio'
-    server = mcp['mixar']
-    assert server.get('cwd') == '${PLUGIN_ROOT}'
-    assert not server.get('env'), 'Inherit the host environment; do not package credentials'
-    assert any('${PLUGIN_ROOT}/bin/mixar-mcp' in arg for arg in server['args'])
+    assert list(mcp) == ['mixar_plugin'] and mcp['mixar_plugin']['type'] == 'stdio'
+    server = mcp['mixar_plugin']
+    assert server.get('cwd') == './'
+    assert not server.get('env'), 'Release packages must not contain environment values'
+    if server['command'] == '/bin/sh':
+        assert server['args'] == ['bin/mixar-mcp']
+    else:
+        assert server['command'] == 'cmd.exe'
+        assert server['args'] == ['/d', '/s', '/c', '""bin/mixar-mcp.cmd""']
     print(f'PASS: schema, listing, paths, assets, skills and eight review cases ({root.name})')
 
 

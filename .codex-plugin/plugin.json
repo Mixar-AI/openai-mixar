@@ -1,6 +1,6 @@
 {
   "name": "mixar",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Create, edit, inspect, render and export 3D content in the Mixar desktop app. Requires Mixar 4.2.1 or newer on the same computer, signed in with Connect MCP enabled.",
   "author": {
     "name": "Adeveda Enterprises Private Limited",
@@ -76,7 +76,7 @@
         "commerce_description": "Uses features and credits already available in the signed-in Mixar account. Does not sell digital goods, purchase credits, initiate subscriptions or provide checkout."
       },
       "publication": {
-        "release_notes": "Initial desktop package with local Mixar MCP connection, setup and 3D workflow skills."
+        "release_notes": "Fix Codex MCP startup with plugin-relative paths and a distinct server name; add isolated QA-harness replay."
       }
     }
   },

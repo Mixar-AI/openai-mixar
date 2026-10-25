@@ -29,9 +29,9 @@ def main():
             relative = path.relative_to(ROOT).as_posix()
             if relative == '.mcp.json' and args.platform == 'windows':
                 config = json.loads(data)
-                server = config['mcpServers']['mixar']
+                server = config['mcpServers']['mixar_plugin']
                 server['command'] = 'cmd.exe'
-                server['args'] = ['/d', '/s', '/c', '""${PLUGIN_ROOT}/bin/mixar-mcp.cmd""']
+                server['args'] = ['/d', '/s', '/c', '""bin/mixar-mcp.cmd""']
                 data = (json.dumps(config, indent=2) + '\n').encode()
             info = zipfile.ZipInfo(relative, date_time=(2026, 1, 1, 0, 0, 0))
             info.create_system = 3

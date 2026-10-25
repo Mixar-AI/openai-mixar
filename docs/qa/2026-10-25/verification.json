@@ -1,0 +1,55 @@
+{
+  "date": "2026-10-25",
+  "passed": true,
+  "package_version": "0.1.1",
+  "archive_sha256": "6e40da011820a654028c0cd541ebbba5a3b9e98de27a4712428546fccc9295e7",
+  "host": "Codex CLI/app-server 0.164.0 on macOS",
+  "mixar": "4.3.4 Dev snapshot",
+  "qa_harness_commit": "e5aa3ed0fe11b306fa2f57ce0b489fb4f9f63037",
+  "client_python_overlay": [
+    "mixar/modules/common/ui_control/core/schema.py"
+  ],
+  "test_package_override": "Only MIXAR_MCP_LAUNCHER and MIXAR_MCP_DISCOVERY_DIR in test-copy .mcp.json env; release archive unchanged",
+  "tools": 73,
+  "checks": [
+    "installed plugin and exact QA instance verified",
+    "model-driven creation, geometry and render; harness state verified",
+    "model-driven Godot export and independent GLB parse",
+    "MCP disabled via UI rejects write; re-enabled connection recovers"
+  ],
+  "dimensions_m": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "ground_contact_z_m": 0.0,
+  "export": {
+    "filename": "OPENAI_QA_893a9c51.glb",
+    "bytes": 31968,
+    "meshes": 1,
+    "verification_passed": true
+  },
+  "original_tabs_and_objects_preserved": true,
+  "visual_review": {
+    "passed": true,
+    "reviewed": [
+      "model-preview-0.jpg",
+      "model-created.png",
+      "restored.png"
+    ],
+    "observations": "Green beveled cube sits on the ground without penetration; both scene tabs are visible during work; cleanup restores the original default cube and sole Scene tab."
+  },
+  "mixar_credits_spent": 0,
+  "performance_observation": {
+    "new_native_stalls": 1,
+    "max_ms": 104,
+    "scope": "MIXAR_OT_set_mcp_enabled / HEADER; functional pass, not a zero-stall certification"
+  },
+  "limitations": [
+    "Dev snapshot with annotation source overlay, not an unmodified release app",
+    "ChatGPT desktop installation UI and automatic onboarding not tested",
+    "Windows and clean-machine/signed-out lifecycle not tested",
+    "Full eight submission prompts and paid generation not tested",
+    "OpenAI directory review and approval not performed"
+  ]
+}

@@ -1,63 +1,87 @@
 # Verification
 
-Checked October 23, 2026 on macOS, with Codex CLI 0.164.0, the installed Mixar
-desktop and its bundled Python 3.13/MCP SDK. No paid generation was run.
+Version **0.1.1 passed a real Codex + Mixar QA harness workflow on October 25,
+2026**, on macOS with Codex CLI/app-server 0.164.0 and Mixar 4.3.4 Dev.
+No paid generation or Mixar credit spending occurred.
 
-## Passed
+[Sanitized verdict](docs/qa/2026-10-25/verification.json) ·
+[Rendered preview](docs/qa/2026-10-25/preview.jpg) ·
+[Live app](docs/qa/2026-10-25/model-created.png) ·
+[Restored scene](docs/qa/2026-10-25/restored.png)
 
-| Check | Evidence |
+## End-to-end coverage
+
+| Check | Result |
 | --- | --- |
-| Manifest identity, MCP shape, listing limits, paths, SVG dimensions and review cases | `scripts/validate.py`; packaged identity/MCP fields also checked against pinned Agent Plugins 1.0.0 schemas |
-| Both skill headers and references | Skill Creator `quick_validate.py`, plus package validator |
-| Launcher failure and handoff | Three tests: absent launcher, nonexecutable launcher, arguments/exit code/stdout/stderr with a spaced path |
-| Real Codex package parsing | `scripts/check_codex.py`: both skills and the `mixar` MCP server discovered through the compatibility manifest |
-| Installed-app connection | `scripts/live_smoke.py`: initialization, 73 tools, live status and scene overview |
-| Updated launcher metadata | Same packaged adapter with `MIXAR_MCP_LAUNCHER` pointing to the client source launcher: all 73 visible tools have three explicit required annotations |
-| Real scene state and image | `--scene`: new tab, uniquely named green cube, 1 m dimensions, rests-on-ground geometry check, hero preview, close only the created tab, original tab IDs preserved |
-| Visual inspection | Saved preview opened and reviewed: green beveled cube clearly visible, resting on the plane without clipping or occlusion |
-| Client regression tests | 58 passed across `test_submission_annotations.py`, `test_ui_control_opt_in.py`, `test_scene_tabs.py`, `test_projects.py` |
-| Deterministic ZIP and extracted contents | Builder validates source and extracted archive, writes SHA-256, and excludes local evidence and development files |
+| Harness startup | No module-load failures or Python tracebacks; required chat keymap present |
+| Actual installed plugin | Runtime ownership is `mixar@mixar-harness-qa`, server `mixar_plugin`; 73 tools connected |
+| Instance isolation | Host status matches the harness instance before any edit; direct configured MCP servers disabled only in the test process |
+| Metadata | All 73 tools have explicit boolean read-only, destructive and open-world annotations |
+| Model-driven creation | Codex reads the installed skill and live guide, creates a separate tab, a green beveled 1 m cube and 6 m ground plane |
+| Independent geometry | Harness reads real scene data: dimensions 1 × 1 × 1 m, cube bottom and ground both Z=0, material present |
+| Rendering and vision | Model receives the hero render; saved image and live app screenshot independently opened and visually reviewed |
+| Model-driven export | Godot GLB, named cube only, no animation; server verification passes; independent binary/JSON parse confirms one mesh |
+| Permission boundary | Harness turns MCP off through native UI; an attempted script returns an error and changes no scene state |
+| Recovery and cleanup | Harness re-enables MCP; host reconnects; only the test tab is closed; original tab IDs and object state preserved; restored screenshot reviewed |
+| Temporary installer | Retained installer tested separately; its installed plugin reaches the exact QA instance; plugin and marketplace removed afterward |
 
-Local evidence is under ignored `evidence/`. Do not upload it without checking
-for user-specific scene or account information. Replay scripts are retained in
-`scripts/` and are excluded from the submission ZIP.
+The export intentionally used `readiness: skip`: the unapplied bevel produces
+one residual readiness check, while the exported geometry passes verification.
+The model reported that distinction. The scenario temporarily redirects the QA
+app's first library into its isolated profile and restores the preference without
+saving it. It does not change the production app's preferences or scene.
 
-## Release dependencies and untested flows
+Native stall logs were compared before/after the final replay: one new 104 ms
+entry around `MIXAR_OT_set_mcp_enabled` / header drawing. This is a functional
+pass, not a claim of zero stalls or a cross-platform performance certification.
 
-- The installed Mixar launcher omits `openWorldHint` on eight currently visible
-  local tools. The companion client change adds explicit values to all local
-  tool definitions, with `mixar_ui_act` marked open-world. Tests of the corrected
-  metadata ran the **source launcher against the real installed app**; the
-  installed application was not rebuilt, replaced or silently patched.
-- Codex 0.164.0 recognizes `.codex-plugin/plugin.json` plus `.mcp.json` and both
-  skills. Its `plugin/read` result has `onboardingSkill: null` even with the
-  currently documented extension. Setup remains a discoverable skill; automatic
-  post-install setup must be tested in the target desktop client.
-- No persistent plugin installation or marketplace registration was made in the
-  user's client. Clean desktop installation, a model-driven conversation,
-  fresh/existing-thread onboarding, all eight reviewer prompts and a hosted demo
-  recording remain pre-submission work.
-- Windows/Linux OpenAI host execution, missing-app setup on a clean computer,
-  signed-out lifecycle and multiple installed Mixar instances were not tested.
-  The Windows archive is a build option, not a claim of verified support.
-- No organization allowlisting, identity verification, portal upload, automated
-  review or publication was performed.
+## Test provenance and fixes
 
-## Reproduce the client tests
+The QA app was an APFS snapshot of the existing Dev bundle. Only
+`mixar/modules/common/ui_control/core/schema.py` was copied from the client source
+to include the tool-annotation correction. The installed production app and
+shared build were not replaced. The QA harness used its isolated profile,
+process-local credential store and dedicated MCP discovery directory.
 
-In the Mixar client checkout, use an environment containing its runtime test
-dependencies, including `mcp==2.3.0` and `jsonschema`:
+The test installed the actual release ZIP through a temporary local marketplace.
+Only two environment settings were added to the **test copy** of `.mcp.json` to
+route it to the QA app. Codex does not inherit those variables from its parent.
+An unmodified 0.1.1 package was separately verified to start in Codex and return
+a read-only status from the normally installed app before QA routing was added.
 
-```sh
-python -m pytest -q tests/mcp/test_submission_annotations.py \
-  tests/mcp/test_ui_control_opt_in.py tests/mcp/test_scene_tabs.py \
-  tests/mcp/test_projects.py
-```
+The host test caught two issues that parser/direct-SDK checks had missed:
 
-The checkout's existing virtual environment lacked those two dependencies.
-They were installed into a temporary test directory and added only to that
-test process's `PYTHONPATH`; the user's environment was not modified.
+- `${PLUGIN_ROOT}` is not expanded in this Codex compatibility MCP configuration.
+  Version 0.1.1 uses `cwd: "./"` with a relative launcher argument.
+- A configured manual server named `mixar` overrides a plugin server of the same
+  name. Version 0.1.1 uses `mixar_plugin`, allowing its runtime ownership and
+  startup result to be verified independently.
 
-For public submission, repeat the live smoke against the actual release app
-without a development launcher override. `missing_required_annotations` must
-be empty, and the saved preview must still be visually checked.
+Replay instructions and cleanup are in [scenarios/README.md](scenarios/README.md).
+Full transcripts, tool results, GLB and machine-specific logs are local under
+ignored `evidence/harness-2026-10-25/`; only reviewed screenshots and a sanitized
+verdict are checked in.
+
+## Other checks
+
+- Manifest, common schema fields, listing limits, paths, icon, skill references,
+  five positive and three negative review cases validate.
+- Launcher tests cover missing/nonexecutable launchers and handoff with spaced
+  paths, literal arguments, stdout/stderr and exit status.
+- Actual Codex `plugin/read` discovers both skills and `mixar_plugin`.
+- Deterministic macOS and Windows-candidate archives validate after extraction.
+- Earlier client regression run: 58 passed across `test_submission_annotations`,
+  `test_ui_control_opt_in`, `test_scene_tabs` and `test_projects`.
+
+## Remaining release work
+
+- Ship the client annotation correction and repeat against the unmodified release
+  app. The currently installed app omits `openWorldHint` on eight local tools.
+- Codex 0.164.0 reports `onboardingSkill: null`; manual setup-skill invocation was
+  tested, automatic post-install setup was not. Test ChatGPT desktop installation
+  and setup in fresh and existing conversations.
+- This replay covers readiness, inspection, model creation/render/export and the
+  MCP permission boundary. It does not execute all eight exact submission prompts,
+  paid generation, clean-machine setup, signed-out lifecycle or Windows/Linux.
+- Complete organization allowlisting, identity verification, reviewer access,
+  hosted demo recording and OpenAI review. This test does not certify approval.

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Check process handoff, quoting, failure diagnostics and clean MCP stdout."""
+import json
 import os
 import subprocess
 import sys
@@ -14,8 +15,10 @@ ROOT = Path(__file__).resolve().parents[1]
 class LauncherTest(unittest.TestCase):
     def invoke(self, launcher, *args):
         env = dict(os.environ, MIXAR_MCP_LAUNCHER=str(launcher))
-        return subprocess.run(['/bin/sh', str(ROOT / 'bin/mixar-mcp'), *args],
-                              env=env, capture_output=True, text=True, timeout=5)
+        server = json.loads((ROOT / '.mcp.json').read_text())['mcpServers']['mixar_plugin']
+        return subprocess.run([server['command'], *server['args'], *args],
+                              cwd=ROOT / server['cwd'], env=env,
+                              capture_output=True, text=True, timeout=5)
 
     def test_missing_launcher_is_actionable(self):
         with tempfile.TemporaryDirectory(prefix='mixar missing ') as folder:

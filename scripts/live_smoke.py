@@ -25,14 +25,13 @@ async def main():
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     root = args.root.resolve()
-    config = json.loads((root / '.mcp.json').read_text())['mcpServers']['mixar']
-    expand = lambda value: value.replace('${PLUGIN_ROOT}', str(root))
-    params = StdioServerParameters(command=expand(config['command']),
-                                  args=[expand(a) for a in config.get('args', [])],
+    config = json.loads((root / '.mcp.json').read_text())['mcpServers']['mixar_plugin']
+    params = StdioServerParameters(command=config['command'],
+                                  args=config.get('args', []),
                                   env={key: os.environ[key] for key in
                                        ('MIXAR_MCP_LAUNCHER', 'MIXAR_MCP_DISCOVERY_DIR')
                                        if key in os.environ},
-                                  cwd=expand(config['cwd']))
+                                  cwd=str((root / config['cwd']).resolve()))
     async with stdio_client(params) as (read, write):
         async with ClientSession(read, write, read_timeout_seconds=610) as session:
             init = (await session.initialize()).model_dump(mode='json', by_alias=True, exclude_none=True)

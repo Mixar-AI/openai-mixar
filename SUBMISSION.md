@@ -41,9 +41,9 @@ are intentionally left for the publisher to choose in the portal.
    this package cannot update an installed app. Re-run the audit against the
    release build, including optional UI tools, before submission and update the
    stated minimum Mixar version to that release.
-4. Test a clean installation in the actual desktop host, setup in both a new
-   and an existing conversation, and all eight review cases. Codex's parser
-   check and direct stdio replay do not substitute for these host-level checks.
+4. The Codex runtime plus real Mixar QA workflow is now tested (see
+   `VERIFICATION.md`). Still test clean installation in the ChatGPT desktop UI,
+   setup in both a new and an existing conversation, and all eight review cases.
    Codex CLI 0.164.0 discovers the two skills and MCP server but reports the
    documented onboarding extension as null; invoke `mixar-setup` manually there.
 5. Record the working flow and host a reviewer-accessible video. Add its real
@@ -56,10 +56,12 @@ are intentionally left for the publisher to choose in the portal.
 7. Check the public listing URLs from a browser without authentication. The
    support and legal pages were readable through web retrieval, but a raw
    Python HTTP fetch returned 403; ensure OpenAI's review can reach them.
-8. Reconcile published account eligibility with directory expectations: the
-   current Mixar terms require age of majority, while OpenAI's guidelines say
-   plugins must be suitable for ages 13–17. This is a publisher/review issue,
-   not something the package can resolve by changing its description.
+8. Disclose Mixar's account eligibility consistently in its public terms and
+   reviewer notes. If retaining a 16+ minimum, explicitly ask the reviewer to
+   confirm it. OpenAI requires suitability for general audiences including
+   ages 13–17; the published wording does not explicitly require accepting
+   accounts from every age in that range. Do not present the age restriction
+   as automatically approved or as a proven blocker.
 
 The live tool catalog is the review surface, including `execute_bpy_script`
 and native UI actions. Review their schemas, descriptions and actual behavior;
