@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+"""Check process handoff, quoting, failure diagnostics and clean MCP stdout."""
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+@unittest.skipIf(sys.platform == 'win32', 'POSIX launcher test; Windows needs its own host validation')
+class LauncherTest(unittest.TestCase):
+    def invoke(self, launcher, *args):
+        env = dict(os.environ, MIXAR_MCP_LAUNCHER=str(launcher))
+        return subprocess.run(['/bin/sh', str(ROOT / 'bin/mixar-mcp'), *args],
+                              env=env, capture_output=True, text=True, timeout=5)
+
+    def test_missing_launcher_is_actionable(self):
+        with tempfile.TemporaryDirectory(prefix='mixar missing ') as folder:
+            result = self.invoke(Path(folder) / 'absent')
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stdout, '')
+        self.assertIn('Connect MCP', result.stderr)
+
+    def test_arguments_exit_status_and_streams(self):
+        with tempfile.TemporaryDirectory(prefix='mixar launcher ') as folder:
+            stub = Path(folder) / 'installed launcher'
+            stub.write_text('#!/bin/sh\nprintf "%s\\n" "$@"\necho diagnostic >&2\nexit 7\n')
+            stub.chmod(0o755)
+            result = self.invoke(stub, 'argument with spaces', '$literal', ';literal')
+        self.assertEqual(result.returncode, 7)
+        self.assertEqual(result.stdout, 'argument with spaces\n$literal\n;literal\n')
+        self.assertEqual(result.stderr, 'diagnostic\n')
+
+    def test_nonexecutable_launcher(self):
+        with tempfile.TemporaryDirectory() as folder:
+            stub = Path(folder) / 'launcher'
+            stub.write_text('not executable')
+            result = self.invoke(stub)
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stdout, '')
+
+
+if __name__ == '__main__':
+    unittest.main()

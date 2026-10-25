@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "mixar": {
+      "type": "stdio",
+      "command": "/bin/sh",
+      "args": [
+        "${PLUGIN_ROOT}/bin/mixar-mcp"
+      ],
+      "cwd": "${PLUGIN_ROOT}"
+    }
+  }
+}

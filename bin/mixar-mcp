@@ -1,0 +1,15 @@
+#!/bin/sh
+# Adapter for the launcher installed by Mixar. Keep stdout for MCP only.
+# An explicit override permits development/QA installs without changing HOME.
+if [ -z "${HOME:-}" ] && [ -z "${MIXAR_MCP_LAUNCHER:-}" ]; then
+    echo "mixar-mcp: HOME is not set; Mixar's launcher cannot be located." >&2
+    exit 1
+fi
+launcher="${MIXAR_MCP_LAUNCHER:-$HOME/.mixar/connector/mixar-mcp}"
+if [ ! -x "$launcher" ]; then
+    echo "mixar-mcp: Mixar's launcher was not found or is not executable: $launcher" >&2
+    echo "Install Mixar from https://www.mixar.app, open it and sign in." >&2
+    echo "Enable profile menu > Connect MCP, then restart the plugin connection." >&2
+    exit 1
+fi
+exec "$launcher" "$@"

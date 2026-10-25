@@ -1,0 +1,10 @@
+{
+  "name": "mixar-local",
+  "interface": {"displayName": "Mixar local development"},
+  "plugins": [{
+    "name": "mixar",
+    "source": {"source": "local", "path": "./"},
+    "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+    "category": "Productivity"
+  }]
+}
