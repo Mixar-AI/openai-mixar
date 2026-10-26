@@ -9,14 +9,17 @@ from urllib.parse import urlsplit
 import jsonschema
 
 ROOT = Path(__file__).resolve().parents[1]
-SCHEMA_BASE = 'https://agent-plugins.org/schemas/1.0.0/'
 SERVER = 'mixar_plugin'
-# Codex 0.164's portable parser drops a stdio server whose command is an absolute
-# or ${PLUGIN_ROOT} path, so the command is a bare executable name.
+# Proven Codex launch (0.1.1): cwd "./" is the installed plugin root and the
+# launcher argument stays relative; ${PLUGIN_ROOT} does not expand in .mcp.json.
 LAUNCH = {
-    'sh': ['${PLUGIN_ROOT}/bin/mixar-mcp'],
-    'cmd.exe': ['/d', '/s', '/c', '""${PLUGIN_ROOT}/bin/mixar-mcp.cmd""'],
+    '/bin/sh': ['bin/mixar-mcp'],
+    'cmd.exe': ['/d', '/s', '/c', '""bin/mixar-mcp.cmd""'],
 }
+PORTABLE_REFUSED = (
+    'Root plugin.json/mcp.json (portable layout) present. With any root plugin.json, '
+    'Codex 0.164.0 starts the MCP server but the model never receives its tools '
+    '(QA replay, VERIFICATION.md). Keep .codex-plugin/plugin.json + .mcp.json only.')
 
 
 def local_file(root, relative):
@@ -27,31 +30,27 @@ def local_file(root, relative):
     return path
 
 
-def load(root, name):
-    data = json.loads((root / f'{name}.json').read_text())
-    assert data.get('$schema') == f'{SCHEMA_BASE}{name}.schema.json', f'{name}.json $schema'
-    schema = json.loads((ROOT / 'schemas' / f'{name}.schema.json').read_text())
-    jsonschema.Draft202012Validator(schema).validate(data)
-    return data
-
-
 def validate(root=ROOT):
-    manifest = load(root, 'plugin')
-    mcp = load(root, 'mcp')['mcpServers']
-    # The portable layout replaces the Codex compatibility files; a stale copy
-    # would be ignored by hosts and mislead reviewers.
-    assert not any((root / name).exists() for name in
-                   ('.codex-plugin', '.mcp.json', '.app.json', 'hooks')), 'Compatibility or unsupported file present'
+    assert not any((root / name).exists() for name in ('plugin.json', 'mcp.json')), PORTABLE_REFUSED
+    for name, filename in (('plugin', '.codex-plugin/plugin.json'), ('mcp', '.mcp.json')):
+        data = json.loads((root / filename).read_text())
+        schema = json.loads((ROOT / 'schemas' / f'{name}.schema.json').read_text())
+        if name == 'plugin':
+            data = {k: v for k, v in data.items() if k in schema['properties']}
+        data['$schema'] = f'https://agent-plugins.org/schemas/1.0.0/{name}.schema.json'
+        jsonschema.Draft202012Validator(schema).validate(data)
+    manifest = json.loads((root / '.codex-plugin/plugin.json').read_text())
+    assert manifest['skills'] == './skills/' and manifest['mcpServers'] == './.mcp.json'
     assert re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', manifest['name'])
     assert re.fullmatch(r'\d+\.\d+\.\d+', manifest['version'])
     assert 0 < len(manifest['description']) <= 1024
     assert manifest['author']['name'] and urlsplit(manifest['author']['url']).scheme == 'https'
     ext = manifest['extensions']['com.openai']
-    # requires_local_executor is only for desktop-only plugins without an MCP server.
-    assert 'requires_local_executor' not in ext and 'requires_local_executor' not in manifest
-    # Portable packages discover skills/ and mcp.json; apps and hooks cannot be submitted.
-    assert not any(key in ext for key in ('apps', 'hooks', 'skills', 'mcpServers'))
-    listing = ext['interface']
+    # Defined only for desktop-only plugins without an MCP server; this one has one.
+    assert 'requires_local_executor' not in manifest and 'requires_local_executor' not in ext
+    assert not any((root / name).exists() for name in ('.app.json', 'hooks'))
+    assert not any(key in ext for key in ('apps', 'hooks'))
+    listing = manifest['interface']
     for field, limit in (('displayName', 30), ('shortDescription', 30),
                          ('longDescription', 4000), ('developerName', 80)):
         assert 0 < len(listing[field]) <= limit, field
@@ -97,14 +96,15 @@ def validate(root=ROOT):
     assert not any(k in review for k in ('test_credentials', 'reviewer_instructions'))
     assert review['commerce'] is False and review['commerce_description'].strip()
     assert ext['publication']['release_notes'].strip()
+    mcp = json.loads((root / '.mcp.json').read_text())['mcpServers']
     assert list(mcp) == [SERVER], 'Plugin-level review cases require exactly one MCP server'
     server = mcp[SERVER]
-    assert server['type'] == 'stdio' and server.get('cwd') == '${PLUGIN_ROOT}'
+    assert server['type'] == 'stdio' and server.get('cwd') == './'
     assert not server.get('env'), 'Release packages must not contain environment values'
     assert server['command'] in LAUNCH and server['args'] == LAUNCH[server['command']], server
-    launcher = 'bin/mixar-mcp' if server['command'] == 'sh' else 'bin/mixar-mcp.cmd'
+    launcher = server['args'][-1].strip('"')
     assert (root / launcher).is_file(), f'Missing launcher: {launcher}'
-    print(f'PASS: schema, listing, paths, assets, skills, MCP launch and eight review cases ({root.name})')
+    print(f'PASS: layout, schema, listing, paths, assets, skills, MCP launch and eight review cases ({root.name})')
 
 
 if __name__ == '__main__':

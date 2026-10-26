@@ -46,14 +46,16 @@ python scenarios/openai_plugin_e2e.py \
 
 The installer refuses an existing output directory or marketplace. It extracts
 the release ZIP and adds only two environment values to the **test copy** of
-`mcp.json`, routing the launcher and discovery to QA. Codex filters inherited
+`.mcp.json`, routing the launcher and discovery to QA. Codex filters inherited
 environment variables, so setting them on the parent process alone is not
 sufficient. The source archive and installed production Mixar stay unchanged.
 `qa-install.json` records the archive digest and exact routing overrides.
 
 The replay disables other configured MCP connections/plugins only in its own
 Codex process. It checks the runtime's plugin ownership and exact Mixar instance
-before edits. A temporary in-memory library preference routes exports inside
+before edits. After MCP is re-enabled it waits, bounded, for scene-tab tools to
+leave `not_ready` (the app's UI controller re-registers after `mixar_status`
+answers). A temporary in-memory library preference routes exports inside
 the QA profile, and is restored afterward without saving preferences. The test
 closes only its uniquely named scene and asserts that original tab IDs and
 object state are preserved. A GLB copy remains with the evidence.

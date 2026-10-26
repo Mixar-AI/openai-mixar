@@ -33,7 +33,7 @@ def main():
         for member in archive.infolist():
             assert (plugin / member.filename).resolve().is_relative_to(plugin)
         archive.extractall(plugin)
-    mcp_path = plugin / 'mcp.json'
+    mcp_path = plugin / '.mcp.json'
     config = json.loads(mcp_path.read_text())
     server = config['mcpServers']['mixar_plugin']
     assert not server.get('env'), 'Release package unexpectedly includes environment values'
@@ -49,7 +49,7 @@ def main():
                      'category': 'Productivity'}]}, indent=2) + '\n')
     receipt = {'plugin_id': 'mixar@' + args.name, 'archive': args.archive.name,
                'sha256': hashlib.sha256(args.archive.read_bytes()).hexdigest(),
-               'only_package_change': {'mcp.json': {'env': server['env']}}}
+               'only_package_change': {'.mcp.json': {'env': server['env']}}}
     (args.out / 'qa-install.json').write_text(json.dumps(receipt, indent=2) + '\n')
     subprocess.run(['codex', 'plugin', 'marketplace', 'add', str(args.out), '--json'], check=True)
     subprocess.run(['codex', 'plugin', 'add', receipt['plugin_id'], '--json'], check=True)

@@ -16,10 +16,10 @@ def main():
     parser.add_argument('--platform', choices=('macos', 'linux', 'windows'), default='macos')
     args = parser.parse_args()
     validate()
-    version = json.loads((ROOT / 'plugin.json').read_text())['version']
+    version = json.loads((ROOT / '.codex-plugin/plugin.json').read_text())['version']
     dest = ROOT / 'dist' / f'mixar-openai-{version}-{args.platform}.zip'
     dest.parent.mkdir(exist_ok=True)
-    files = [ROOT / p for p in ('plugin.json', 'mcp.json', 'LICENSE')]
+    files = [ROOT / p for p in ('.codex-plugin/plugin.json', '.mcp.json', 'LICENSE')]
     for directory in ('bin', 'skills', 'assets', 'licenses'):
         files += [p for p in (ROOT / directory).rglob('*') if p.is_file()]
     with zipfile.ZipFile(dest, 'w', compression=zipfile.ZIP_DEFLATED) as archive:
@@ -27,8 +27,7 @@ def main():
             assert not path.is_symlink(), f'Symlink refused: {path}'
             data = path.read_bytes()
             relative = path.relative_to(ROOT).as_posix()
-            if relative == 'mcp.json' and args.platform == 'windows':
-                # Separate candidate: one mcp.json cannot select a launcher per OS.
+            if relative == '.mcp.json' and args.platform == 'windows':
                 config = json.loads(data)
                 server = config['mcpServers'][SERVER]
                 server['command'] = 'cmd.exe'

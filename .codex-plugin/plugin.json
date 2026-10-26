@@ -1,5 +1,4 @@
 {
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "mixar",
   "version": "0.1.2",
   "description": "Create, edit, inspect, render and export 3D content in the Mixar desktop app. Requires Mixar 4.2.1 or newer on the same computer, signed in with Connect MCP enabled.",
@@ -9,7 +8,6 @@
     "url": "https://www.mixar.app"
   },
   "homepage": "https://www.mixar.app",
-  "repository": "https://github.com/Mixar-AI/openai-mixar",
   "license": "MIT AND LicenseRef-Mixar-Brand",
   "keywords": [
     "mixar",
@@ -21,32 +19,6 @@
   ],
   "extensions": {
     "com.openai": {
-      "interface": {
-        "displayName": "Mixar",
-        "shortDescription": "Create and edit 3D scenes",
-        "longDescription": "Work with 3D scenes in the Mixar desktop app: inspect objects, build and edit geometry, apply materials, generate assets, rig and animate, render previews, and export for game engines or the web. Intended for artists, designers and game developers. Requires Mixar 4.2.1 or newer installed on the same computer, signed in with Connect MCP enabled, and an internet connection for backend tools. Scene edits affect the selected Mixar scene tab. Generation uses the existing Mixar account's credits. Runs locally in a desktop thread; it cannot control a Mixar installation from a web-only or remote session.",
-        "developerName": "Adeveda Enterprises Private Limited",
-        "category": "Productivity",
-        "capabilities": [
-          "Inspect 3D scenes",
-          "Model and edit geometry",
-          "Generate 3D assets",
-          "Apply materials",
-          "Rig and animate",
-          "Render and export"
-        ],
-        "websiteURL": "https://www.mixar.app",
-        "supportURL": "https://www.mixar.app/contact",
-        "privacyPolicyURL": "https://www.mixar.app/legal/privacy-policy",
-        "termsOfServiceURL": "https://www.mixar.app/legal/terms-of-service",
-        "defaultPrompt": [
-          "Check whether Mixar is connected and summarize the current scene without changing it.",
-          "Create a low-poly wooden crate in a new scene tab and show me a preview.",
-          "Export the selected model for Godot and verify the exported file."
-        ],
-        "composerIcon": "./assets/mixar.svg",
-        "logo": "./assets/mixar.svg"
-      },
       "onboardingSkill": "./skills/mixar-setup/SKILL.md",
       "review": {
         "test_cases": {
@@ -104,8 +76,37 @@
         "commerce_description": "Uses features and credits already available in the signed-in Mixar account. Does not sell digital goods, purchase credits, initiate subscriptions or provide checkout."
       },
       "publication": {
-        "release_notes": "Move to the portable Agent Plugins layout: root plugin.json and mcp.json, with the local stdio server launched through ${PLUGIN_ROOT}. No change to tools, skills or listing text."
+        "release_notes": "Packaging update: removes the requires_local_executor flag, which applies only to plugins without an MCP server, and keeps the .codex-plugin/plugin.json and .mcp.json layout. No change to tools, skills, listing text or the local MCP launch."
       }
     }
-  }
+  },
+  "interface": {
+    "displayName": "Mixar",
+    "shortDescription": "Create and edit 3D scenes",
+    "longDescription": "Work with 3D scenes in the Mixar desktop app: inspect objects, build and edit geometry, apply materials, generate assets, rig and animate, render previews, and export for game engines or the web. Intended for artists, designers and game developers. Requires Mixar 4.2.1 or newer installed on the same computer, signed in with Connect MCP enabled, and an internet connection for backend tools. Scene edits affect the selected Mixar scene tab. Generation uses the existing Mixar account's credits. Runs locally in a desktop thread; it cannot control a Mixar installation from a web-only or remote session.",
+    "developerName": "Adeveda Enterprises Private Limited",
+    "category": "Productivity",
+    "capabilities": [
+      "Inspect 3D scenes",
+      "Model and edit geometry",
+      "Generate 3D assets",
+      "Apply materials",
+      "Rig and animate",
+      "Render and export"
+    ],
+    "websiteURL": "https://www.mixar.app",
+    "supportURL": "https://www.mixar.app/contact",
+    "privacyPolicyURL": "https://www.mixar.app/legal/privacy-policy",
+    "termsOfServiceURL": "https://www.mixar.app/legal/terms-of-service",
+    "defaultPrompt": [
+      "Check whether Mixar is connected and summarize the current scene without changing it.",
+      "Create a low-poly wooden crate in a new scene tab and show me a preview.",
+      "Export the selected model for Godot and verify the exported file."
+    ],
+    "composerIcon": "./assets/mixar.svg",
+    "logo": "./assets/mixar.svg"
+  },
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "repository": "https://github.com/Mixar-AI/openai-mixar"
 }

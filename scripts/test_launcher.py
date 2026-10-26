@@ -15,12 +15,11 @@ ROOT = Path(__file__).resolve().parents[1]
 @unittest.skipIf(sys.platform == 'win32', 'POSIX launcher test; Windows needs its own host validation')
 class LauncherTest(unittest.TestCase):
     def invoke(self, launcher, *args, plugin_root=ROOT):
-        """Launch as mcp.json declares it, expanding ${PLUGIN_ROOT} like the host."""
+        """Launch as .mcp.json declares it, with cwd resolved against the plugin root like Codex."""
         env = dict(os.environ, MIXAR_MCP_LAUNCHER=str(launcher))
-        server = json.loads((ROOT / 'mcp.json').read_text())['mcpServers']['mixar_plugin']
-        expand = lambda value: value.replace('${PLUGIN_ROOT}', str(plugin_root))
-        return subprocess.run([server['command'], *map(expand, server['args']), *args],
-                              cwd=expand(server['cwd']), env=env,
+        server = json.loads((ROOT / '.mcp.json').read_text())['mcpServers']['mixar_plugin']
+        return subprocess.run([server['command'], *server['args'], *args],
+                              cwd=plugin_root / server['cwd'], env=env,
                               capture_output=True, text=True, timeout=5)
 
     def test_missing_launcher_is_actionable(self):
