@@ -5,7 +5,7 @@ not the remote HTTPS MCP connection form. The runtime is the user's separately
 installed Mixar desktop app. The plugin ZIP contains the adapter and skills;
 it does not redistribute Blender or Mixar's embedded Python.
 
-Official references, checked October 23, 2026:
+Official references, checked October 25, 2026:
 
 - [Upload and submit](https://developers.openai.com/plugins/deploy/submission)
 - [Desktop-only submissions](https://developers.openai.com/plugins/deploy/desktop-only)
@@ -15,14 +15,19 @@ Official references, checked October 23, 2026:
 
 ## Package contents
 
-The ZIP has `.codex-plugin/plugin.json`, `.mcp.json`, two skills, the launcher
-adapters, the unchanged Mixar logo and licenses. This supported Codex format
-explicitly declares both skills and the MCP configuration. It avoids relying on
-portable MCP discovery in older installed Codex clients.
+The ZIP uses the portable Agent Plugins layout: root `plugin.json` and
+`mcp.json`, two skills, the launcher adapters, the unchanged Mixar logo and
+licenses. Skills and the MCP server are discovered from their fixed paths.
+There is no `.codex-plugin/plugin.json`: OpenAI ignores that overlay when root
+`plugin.json` has `extensions.com.openai`, and Codex 0.164.0 was observed to do
+the same.
 
-The manifest includes the listing name, subtitle, description, publisher,
-support/privacy/terms URLs, three starter prompts, a setup skill, desktop-only
-flag, five positive and three negative review cases, and release notes.
+`extensions.com.openai` holds the listing name, subtitle, description,
+publisher, support/privacy/terms URLs, three starter prompts, the setup skill,
+five positive and three negative review cases, commerce declaration and release
+notes. It has no `requires_local_executor`: the desktop-only guide defines that
+flag only for plugins without an MCP server, and this package declares a local
+stdio server.
 It contains no app references, hooks, credentials, placeholder video URLs,
 invented plugin IDs. The source repository is `Mixar-AI/openai-mixar`. Availability countries
 are intentionally left for the publisher to choose in the portal.
@@ -44,10 +49,10 @@ are intentionally left for the publisher to choose in the portal.
 4. The Codex runtime plus real Mixar QA workflow is now tested (see
    `VERIFICATION.md`). Still test clean installation in the ChatGPT desktop UI,
    setup in both a new and an existing conversation, and all eight review cases.
-   Codex CLI 0.164.0 discovers the two skills and MCP server but reports the
-   documented onboarding extension as null; invoke `mixar-setup` manually there.
+   Installed in Codex CLI 0.164.0, the package reports `mixar-setup` as its
+   onboarding skill; the automatic post-install setup flow is not yet tested.
 5. Record the working flow and host a reviewer-accessible video. Add its real
-   URL at `extensions.com.openai.review.demo_recording_url` in the manifest,
+   URL at `extensions.com.openai.review.demo_recording_url` in `plugin.json`,
    rebuild, and verify access while signed out. Never use a placeholder URL.
 6. Provide any reviewer account access only in the portal's secure form.
    Reviewers need the desktop download, account access and Connect MCP setup.
@@ -77,7 +82,9 @@ do not assume the manifest or a complete set of annotations proves approval.
    removing the server from an approved local MCP package.
 3. Resolve metadata and skill scan findings. If the portal reports
    `mcp_configuration_excluded`, stop and confirm organization allowlisting;
-   do not continue with a silently stripped MCP connection.
+   do not continue with a silently stripped MCP connection. Diagnostics may name
+   `.codex-plugin/plugin.json` or `.mcp.json`, which ingestion derives from the
+   portable files; fix `plugin.json` or `mcp.json`, not by renaming them.
 4. Complete required review materials, secure reviewer access and availability.
    Imported test cases must be edited in the manifest and re-uploaded.
 5. Submit for review; after approval, the publisher chooses when to publish.
@@ -88,7 +95,7 @@ with appropriate authentication and explicit desktop routing.
 
 ## Updates and platforms
 
-Increase the manifest version for package updates. Rebuild the allowlisted ZIP;
+Increase the `plugin.json` version for package updates. Rebuild the allowlisted ZIP;
 do not zip the repository by hand. Local server code comes from Mixar releases,
 so verify the installed app version as well as the package version.
 

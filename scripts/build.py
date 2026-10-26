@@ -8,7 +8,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-from validate import ROOT, validate
+from validate import LAUNCH, ROOT, SERVER, validate
 
 
 def main():
@@ -16,10 +16,10 @@ def main():
     parser.add_argument('--platform', choices=('macos', 'linux', 'windows'), default='macos')
     args = parser.parse_args()
     validate()
-    version = json.loads((ROOT / '.codex-plugin/plugin.json').read_text())['version']
+    version = json.loads((ROOT / 'plugin.json').read_text())['version']
     dest = ROOT / 'dist' / f'mixar-openai-{version}-{args.platform}.zip'
     dest.parent.mkdir(exist_ok=True)
-    files = [ROOT / p for p in ('.codex-plugin/plugin.json', '.mcp.json', 'LICENSE')]
+    files = [ROOT / p for p in ('plugin.json', 'mcp.json', 'LICENSE')]
     for directory in ('bin', 'skills', 'assets', 'licenses'):
         files += [p for p in (ROOT / directory).rglob('*') if p.is_file()]
     with zipfile.ZipFile(dest, 'w', compression=zipfile.ZIP_DEFLATED) as archive:
@@ -27,11 +27,12 @@ def main():
             assert not path.is_symlink(), f'Symlink refused: {path}'
             data = path.read_bytes()
             relative = path.relative_to(ROOT).as_posix()
-            if relative == '.mcp.json' and args.platform == 'windows':
+            if relative == 'mcp.json' and args.platform == 'windows':
+                # Separate candidate: one mcp.json cannot select a launcher per OS.
                 config = json.loads(data)
-                server = config['mcpServers']['mixar_plugin']
+                server = config['mcpServers'][SERVER]
                 server['command'] = 'cmd.exe'
-                server['args'] = ['/d', '/s', '/c', '""bin/mixar-mcp.cmd""']
+                server['args'] = LAUNCH['cmd.exe']
                 data = (json.dumps(config, indent=2) + '\n').encode()
             info = zipfile.ZipInfo(relative, date_time=(2026, 1, 1, 0, 0, 0))
             info.create_system = 3

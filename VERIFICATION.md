@@ -1,5 +1,29 @@
 # Verification
 
+## 0.1.2: portable layout in Codex
+
+Version 0.1.2 moves the package from `.codex-plugin/plugin.json` + `.mcp.json`
+to root `plugin.json` + `mcp.json`. On October 25, 2026, on macOS with Codex
+CLI 0.164.0 and the installed Mixar 4.3.5 release app:
+
+| Check | Result |
+| --- | --- |
+| `plugin/read` of the source checkout (`scripts/check_codex.py`) | Version, listing from `extensions.com.openai.interface`, both skills and `mixar_plugin` discovered |
+| Unmodified macOS ZIP installed through a local marketplace (isolated `CODEX_HOME`) | `mixar_plugin` owned by the plugin, `connected` to the installed app, 76 tools listed |
+| README flow in the user's Codex home (`codex plugin marketplace add .`, `codex plugin add mixar@mixar-local`) | Same result; plugin and marketplace removed afterward, `config.toml` byte-identical to its backup |
+| `${PLUGIN_ROOT}` | Expanded in `args` (whole value, prefix and mid-string) and `cwd`, using a test copy whose only change routed the launcher to a recording stub; Codex also set `PLUGIN_ROOT` and `PLUGIN_DATA` in the server environment |
+| Onboarding | An installed plugin reports `mixar-setup` as `onboardingSkill` (also true of installed 0.1.1); a not-installed `plugin/read` reports null |
+| Compatibility overlay | With `extensions.com.openai` in root `plugin.json`, an added `.codex-plugin/plugin.json` changed neither listing text nor MCP servers, so it is not shipped |
+
+Codex 0.164.0 silently omits a portable stdio server whose `command` is an
+absolute path (`/bin/sh`, `/usr/bin/env`) or `${PLUGIN_ROOT}`-rooted; bare
+names (`sh`, `node`, `cmd.exe`) and `./` paths are listed. `mcp.json`
+therefore uses `sh`. Only tool listing was exercised: no model turn, tool
+call or scene change. The model-driven QA replay below was run on 0.1.1's
+compatibility layout and has not been repeated on 0.1.2.
+
+## 0.1.1: Codex + Mixar QA harness
+
 Version **0.1.1 passed a real Codex + Mixar QA harness workflow on October 25,
 2026**, on macOS with Codex CLI/app-server 0.164.0 and Mixar 4.3.4 Dev.
 No paid generation or Mixar credit spending occurred.
@@ -9,7 +33,7 @@ No paid generation or Mixar credit spending occurred.
 [Live app](docs/qa/2026-10-25/model-created.png) ·
 [Restored scene](docs/qa/2026-10-25/restored.png)
 
-## End-to-end coverage
+### End-to-end coverage
 
 | Check | Result |
 | --- | --- |
@@ -35,7 +59,7 @@ Native stall logs were compared before/after the final replay: one new 104 ms
 entry around `MIXAR_OT_set_mcp_enabled` / header drawing. This is a functional
 pass, not a claim of zero stalls or a cross-platform performance certification.
 
-## Test provenance and fixes
+### Test provenance and fixes
 
 The QA app was an APFS snapshot of the existing Dev bundle. Only
 `mixar/modules/common/ui_control/core/schema.py` was copied from the client source
@@ -51,8 +75,9 @@ a read-only status from the normally installed app before QA routing was added.
 
 The host test caught two issues that parser/direct-SDK checks had missed:
 
-- `${PLUGIN_ROOT}` is not expanded in this Codex compatibility MCP configuration.
-  Version 0.1.1 uses `cwd: "./"` with a relative launcher argument.
+- `${PLUGIN_ROOT}` was not expanded in the Codex compatibility `.mcp.json`.
+  Version 0.1.1 used `cwd: "./"` with a relative launcher argument; the
+  portable `mcp.json` in 0.1.2 expands it (see above).
 - A configured manual server named `mixar` overrides a plugin server of the same
   name. Version 0.1.1 uses `mixar_plugin`, allowing its runtime ownership and
   startup result to be verified independently.
@@ -64,10 +89,12 @@ verdict are checked in.
 
 ## Other checks
 
-- Manifest, common schema fields, listing limits, paths, icon, skill references,
+- `plugin.json` and `mcp.json` validate against the Agent Plugins 1.0.0
+  schemas; listing limits, paths, icon, skill references, MCP launch shape,
   five positive and three negative review cases validate.
 - Launcher tests cover missing/nonexecutable launchers and handoff with spaced
-  paths, literal arguments, stdout/stderr and exit status.
+  launcher and plugin-root paths, literal arguments, stdout/stderr and exit
+  status.
 - Actual Codex `plugin/read` discovers both skills and `mixar_plugin`.
 - Deterministic macOS and Windows-candidate archives validate after extraction.
 - Earlier client regression run: 58 passed across `test_submission_annotations`,
@@ -76,11 +103,15 @@ verdict are checked in.
 ## Remaining release work
 
 - Ship the client annotation correction and repeat against the unmodified release
-  app. The currently installed app omits `openWorldHint` on eight local tools.
-- Codex 0.164.0 reports `onboardingSkill: null`; manual setup-skill invocation was
-  tested, automatic post-install setup was not. Test ChatGPT desktop installation
-  and setup in fresh and existing conversations.
-- This replay covers readiness, inspection, model creation/render/export and the
+  app. Listed through Codex on October 25, the installed 4.3.5 release still
+  omitted `openWorldHint` on 11 local scene-tab, project and UI tools.
+- Repeat the QA harness replay on the 0.1.2 package.
+- Automatic post-install setup was not tested (manual `mixar-setup` invocation
+  was, on 0.1.1). Test ChatGPT desktop installation and setup in fresh and
+  existing conversations, and whether the portal accepts the portable ZIP.
+- The Windows candidate's `${PLUGIN_ROOT}` quoting inside `cmd.exe` arguments is
+  unverified on Windows.
+- The 0.1.1 replay covers readiness, inspection, model creation/render/export and the
   MCP permission boundary. It does not execute all eight exact submission prompts,
   paid generation, clean-machine setup, signed-out lifecycle or Windows/Linux.
 - Complete organization allowlisting, identity verification, reviewer access,

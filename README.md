@@ -4,9 +4,11 @@ Source repository: [Mixar-AI/openai-mixar](https://github.com/Mixar-AI/openai-mi
 
 Create and edit 3D scenes through the [Mixar](https://www.mixar.app) desktop
 app's MCP server. This package includes a local launcher, a 3D workflow skill,
-an onboarding skill, listing assets and OpenAI review cases. It uses OpenAI's
-supported `.codex-plugin/plugin.json` compatibility format, with an explicit
-`.mcp.json` declaration for installed Codex clients.
+an onboarding skill, listing assets and OpenAI review cases. It uses the
+portable Agent Plugins layout: root `plugin.json` carries the package identity
+and, under `extensions.com.openai`, the listing, onboarding and review metadata;
+root `mcp.json` declares the local stdio server. Hosts discover `skills/` and
+`mcp.json` from their fixed paths.
 
 ## Requirements
 
@@ -20,7 +22,7 @@ supported `.codex-plugin/plugin.json` compatibility format, with an explicit
 No separate Mixar API key, Node runtime or Python installation is needed to
 **use** the plugin: Mixar supplies its own MCP server and embedded Python.
 The package does not install, bundle or update the Mixar desktop application.
-The source `.mcp.json` targets macOS/POSIX; see platform notes below.
+The source `mcp.json` targets macOS/POSIX; see platform notes below.
 
 ## Test locally
 
@@ -44,10 +46,12 @@ testing, so results come from the intended server.
 ## What it connects
 
 The MCP server is named `mixar_plugin` so an existing manual `mixar` server
-does not override it. Codex resolves `cwd: "./"` against the installed plugin
-root; launcher arguments remain relative to that directory.
+does not override it. `mcp.json` runs `sh ${PLUGIN_ROOT}/bin/mixar-mcp` with
+`cwd` `${PLUGIN_ROOT}`; the host substitutes the installed plugin root. The
+command is the bare name `sh`, not `/bin/sh`: Codex 0.164.0 silently drops a
+portable stdio server whose command is an absolute path.
 
-`.mcp.json` → `bin/mixar-mcp` → the app-installed
+`mcp.json` → `bin/mixar-mcp` → the app-installed
 `~/.mixar/connector/mixar-mcp` → Mixar's bundled MCP server → the local desktop
 relay → Mixar's backend and the selected scene tab.
 
@@ -84,7 +88,7 @@ python3.12 -m venv .venv
 .venv/bin/python scripts/build.py
 ```
 
-The build creates `dist/mixar-openai-0.1.1-macos.zip` and a SHA-256 sidecar.
+The build creates `dist/mixar-openai-0.1.2-macos.zip` and a SHA-256 sidecar.
 An explicit allowlist excludes developer scripts, tests, evidence, schemas,
 Git metadata and local configuration. No credentials or lifecycle hooks ship.
 Each archive has one plugin at its root and preserved Unix file permissions.
@@ -103,9 +107,9 @@ not be published blindly; it can contain local scene information.
 
 `MIXAR_MCP_LAUNCHER` and `MIXAR_MCP_DISCOVERY_DIR` support development builds
 when explicitly passed to the MCP process. Codex filters inherited variables;
-use the temporary QA installer for an isolated host test. The manifest intentionally has
-no Hermes-specific availability gates, environment interpolation or timeout
-extensions. The live smoke client uses a 610-second call timeout; the actual
+use the temporary QA installer for an isolated host test. The package
+intentionally has no Hermes-specific availability gates, environment values or
+timeout extensions; `${PLUGIN_ROOT}` is its only placeholder. The live smoke client uses a 610-second call timeout; the actual
 OpenAI host controls its own timeout.
 
 For the actual Codex host plus Mixar QA harness replay, see
@@ -114,7 +118,7 @@ export, independent state checks, screenshots and MCP-off write rejection.
 
 ## Platforms
 
-The default source package and ZIP use `/bin/sh` on macOS. Linux can use the same
+The default source package and ZIP use `sh` on macOS. Linux can use the same
 POSIX adapter if a compatible local host is available; a Linux desktop install
 has not been validated. `scripts/build.py --platform windows` produces a separate
 Windows candidate using `cmd.exe` and `bin/mixar-mcp.cmd`; it needs real Windows

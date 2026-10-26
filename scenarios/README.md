@@ -33,7 +33,7 @@ From this plugin checkout, build the archive and install a temporary copy:
 ```sh
 python scripts/build.py
 python scripts/install_qa_plugin.py \
-  --archive dist/mixar-openai-0.1.1-macos.zip \
+  --archive dist/mixar-openai-0.1.2-macos.zip \
   --out /private/tmp/mixar-openai-replay/marketplace \
   --name mixar-harness-replay \
   --launcher /private/tmp/mixar-openai-replay/connector/mixar-mcp \
@@ -46,7 +46,7 @@ python scenarios/openai_plugin_e2e.py \
 
 The installer refuses an existing output directory or marketplace. It extracts
 the release ZIP and adds only two environment values to the **test copy** of
-`.mcp.json`, routing the launcher and discovery to QA. Codex filters inherited
+`mcp.json`, routing the launcher and discovery to QA. Codex filters inherited
 environment variables, so setting them on the parent process alone is not
 sufficient. The source archive and installed production Mixar stay unchanged.
 `qa-install.json` records the archive digest and exact routing overrides.

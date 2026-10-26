@@ -39,6 +39,10 @@ async def main():
         out.mkdir(exist_ok=True)
         (out / 'codex-plugin-read.json').write_text(json.dumps(result, indent=2) + '\n')
         plugin = result['plugin']
+        manifest = json.loads((ROOT / 'plugin.json').read_text())
+        assert plugin['summary']['localVersion'] == manifest['version'], 'Codex did not read root plugin.json'
+        assert plugin['summary']['interface']['displayName'] == \
+            manifest['extensions']['com.openai']['interface']['displayName'], 'OpenAI extension not applied'
         assert plugin['mcpServers'] == ['mixar_plugin'], 'Codex did not expose the bundled MCP server'
         assert len(plugin['skills']) == 2, 'Codex did not discover both skills'
         print(json.dumps({'mcpServers': plugin['mcpServers'],
