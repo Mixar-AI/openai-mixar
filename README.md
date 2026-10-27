@@ -8,6 +8,11 @@ an onboarding skill, listing assets and OpenAI review cases. It uses OpenAI's
 supported `.codex-plugin/plugin.json` compatibility format, with an explicit
 `.mcp.json` declaration for installed Codex clients.
 
+This layout is deliberate. With a root (portable) `plugin.json`, Codex CLI
+0.164.0 started the MCP server but the model never received the plugin's tools;
+see [VERIFICATION.md](VERIFICATION.md). `scripts/validate.py` refuses a root
+`plugin.json` or `mcp.json`.
+
 ## Requirements
 
 - Mixar 4.2.1 or newer on the same computer, signed in with profile menu >
@@ -84,7 +89,7 @@ python3.12 -m venv .venv
 .venv/bin/python scripts/build.py
 ```
 
-The build creates `dist/mixar-openai-0.1.1-macos.zip` and a SHA-256 sidecar.
+The build creates `dist/mixar-openai-0.1.2-macos.zip` and a SHA-256 sidecar.
 An explicit allowlist excludes developer scripts, tests, evidence, schemas,
 Git metadata and local configuration. No credentials or lifecycle hooks ship.
 Each archive has one plugin at its root and preserved Unix file permissions.

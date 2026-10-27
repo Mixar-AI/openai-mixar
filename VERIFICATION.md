@@ -1,5 +1,50 @@
 # Verification
 
+## 0.1.2: compatibility layout kept
+
+Version 0.1.2 keeps 0.1.1's `.codex-plugin/plugin.json` + `.mcp.json` and launch
+configuration (`/bin/sh bin/mixar-mcp`, `cwd: "./"`, server `mixar_plugin`),
+drops `requires_local_executor` and tightens `scripts/validate.py`.
+
+**Why not the portable layout.** A candidate with root `plugin.json` + `mcp.json`
+failed the model-driven replay below on Codex CLI 0.164.0 in six runs (the
+unmodified ZIP and isolation variants). Codex started `mixar_plugin` and
+`mcpServerStatus/list` reported all 73 tools, but the model never received
+`mixar_status`, `mixar_guide`, `mixar_scene_new` or `render_viewport` and stopped
+with no MCP tool calls. Adding 0.1.1's exact manifests and launch config beside
+the root files still failed, while 0.1.1 alone passed on the same Codex and app,
+so any root `plugin.json` triggers it. Setting `requires_local_executor` did not
+help. Why Codex behaves this way is not known; it is a question for OpenAI in
+`SUBMISSION.md`. `scripts/validate.py` now fails if a root `plugin.json` or
+`mcp.json` exists.
+
+On October 26, 2026 the 0.1.2 macOS ZIP (without `requires_local_executor`)
+passed `scenarios/openai_plugin_e2e.py` on macOS with Codex CLI 0.164.0 and the
+same Mixar 4.3.4 Dev QA snapshot as 0.1.1 (below). Runs 4 and 5 used the final
+ZIP; runs 1 and 2 used a build differing only in `release_notes` text.
+
+| Check | Run 1 | Run 2 | Run 4 | Run 5 |
+| --- | --- | --- | --- | --- |
+| Installed plugin, exact QA instance, 73 tools with boolean annotations | Pass | Pass | Pass | Pass |
+| Model-driven tab, 1 m green cube on 6 m ground, geometry and render (harness-verified) | Pass (15) | Pass (18) | Pass (21) | Pass (22) |
+| Model-driven Godot GLB export, independent GLB parse (one mesh) | Pass (4) | Pass (7) | Pass (6) | Pass (7) |
+| MCP off through native UI rejects a script, no scene change; re-enable recovers | Pass | Pass | Pass | Pass |
+| Only the test tab closed; original tab IDs and objects preserved | Pass | Pass | Pass | Pass |
+
+Numbers in brackets are the model's MCP tool calls in that turn. Run 3 passed
+every model-driven step, then cleanup failed: right after MCP was re-enabled,
+`mixar_status` answered but `mixar_scenes` returned `not_ready` ("Mixar UI
+controller is starting") because the app's UI controller had not re-registered
+yet. This is app-side and unrelated to the package layout. The scenario now waits
+(bounded, 20 s) for scene tools to leave `not_ready` and asserts they recover;
+runs 4 and 5 include that check.
+
+The returned previews, live-app, MCP-off and restored screenshots of every
+passing run were opened and reviewed. Installed, 0.1.2 reports `mixar-setup` as
+its onboarding skill. No paid generation occurred.
+
+## 0.1.1: Codex + Mixar QA harness
+
 Version **0.1.1 passed a real Codex + Mixar QA harness workflow on October 25,
 2026**, on macOS with Codex CLI/app-server 0.164.0 and Mixar 4.3.4 Dev.
 No paid generation or Mixar credit spending occurred.
@@ -9,7 +54,7 @@ No paid generation or Mixar credit spending occurred.
 [Live app](docs/qa/2026-10-25/model-created.png) ·
 [Restored scene](docs/qa/2026-10-25/restored.png)
 
-## End-to-end coverage
+### End-to-end coverage
 
 | Check | Result |
 | --- | --- |
@@ -35,7 +80,7 @@ Native stall logs were compared before/after the final replay: one new 104 ms
 entry around `MIXAR_OT_set_mcp_enabled` / header drawing. This is a functional
 pass, not a claim of zero stalls or a cross-platform performance certification.
 
-## Test provenance and fixes
+### Test provenance and fixes
 
 The QA app was an APFS snapshot of the existing Dev bundle. Only
 `mixar/modules/common/ui_control/core/schema.py` was copied from the client source
@@ -65,9 +110,11 @@ verdict are checked in.
 ## Other checks
 
 - Manifest, common schema fields, listing limits, paths, icon, skill references,
-  five positive and three negative review cases validate.
+  MCP launch shape and launcher file, five positive and three negative review
+  cases validate; a root `plugin.json` or `mcp.json` fails validation.
 - Launcher tests cover missing/nonexecutable launchers and handoff with spaced
-  paths, literal arguments, stdout/stderr and exit status.
+  launcher and plugin-root paths, literal arguments, stdout/stderr and exit
+  status.
 - Actual Codex `plugin/read` discovers both skills and `mixar_plugin`.
 - Deterministic macOS and Windows-candidate archives validate after extraction.
 - Earlier client regression run: 58 passed across `test_submission_annotations`,
@@ -77,9 +124,12 @@ verdict are checked in.
 
 - Ship the client annotation correction and repeat against the unmodified release
   app. The currently installed app omits `openWorldHint` on eight local tools.
-- Codex 0.164.0 reports `onboardingSkill: null`; manual setup-skill invocation was
+- An installed plugin reports `mixar-setup` as `onboardingSkill` in Codex 0.164.0
+  (a not-installed `plugin/read` reports null). Manual setup-skill invocation was
   tested, automatic post-install setup was not. Test ChatGPT desktop installation
   and setup in fresh and existing conversations.
+- Ask OpenAI whether portable plugins get their full MCP tool set in Codex and
+  whether a >32-tool server is supported before revisiting the portable layout.
 - This replay covers readiness, inspection, model creation/render/export and the
   MCP permission boundary. It does not execute all eight exact submission prompts,
   paid generation, clean-machine setup, signed-out lifecycle or Windows/Linux.

@@ -33,7 +33,7 @@ From this plugin checkout, build the archive and install a temporary copy:
 ```sh
 python scripts/build.py
 python scripts/install_qa_plugin.py \
-  --archive dist/mixar-openai-0.1.1-macos.zip \
+  --archive dist/mixar-openai-0.1.2-macos.zip \
   --out /private/tmp/mixar-openai-replay/marketplace \
   --name mixar-harness-replay \
   --launcher /private/tmp/mixar-openai-replay/connector/mixar-mcp \
@@ -53,7 +53,9 @@ sufficient. The source archive and installed production Mixar stay unchanged.
 
 The replay disables other configured MCP connections/plugins only in its own
 Codex process. It checks the runtime's plugin ownership and exact Mixar instance
-before edits. A temporary in-memory library preference routes exports inside
+before edits. After MCP is re-enabled it waits, bounded, for scene-tab tools to
+leave `not_ready` (the app's UI controller re-registers after `mixar_status`
+answers). A temporary in-memory library preference routes exports inside
 the QA profile, and is restored afterward without saving preferences. The test
 closes only its uniquely named scene and asserts that original tab IDs and
 object state are preserved. A GLB copy remains with the evidence.

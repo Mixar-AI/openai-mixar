@@ -17,12 +17,17 @@ Official references, checked October 23, 2026:
 
 The ZIP has `.codex-plugin/plugin.json`, `.mcp.json`, two skills, the launcher
 adapters, the unchanged Mixar logo and licenses. This supported Codex format
-explicitly declares both skills and the MCP configuration. It avoids relying on
-portable MCP discovery in older installed Codex clients.
+explicitly declares both skills and the MCP configuration. Do not convert it to
+the portable layout (root `plugin.json` + `mcp.json`) without a passing
+model-driven replay: on Codex CLI 0.164.0 a root `plugin.json` left the model
+without the plugin's tools (see `VERIFICATION.md`). `scripts/validate.py` fails
+if either root file exists.
 
 The manifest includes the listing name, subtitle, description, publisher,
-support/privacy/terms URLs, three starter prompts, a setup skill, desktop-only
-flag, five positive and three negative review cases, and release notes.
+support/privacy/terms URLs, three starter prompts, a setup skill, five positive
+and three negative review cases, and release notes. It has no
+`requires_local_executor`: the desktop-only guide defines that flag only for
+plugins without an MCP server. The 0.1.2 replay passed without it.
 It contains no app references, hooks, credentials, placeholder video URLs,
 invented plugin IDs. The source repository is `Mixar-AI/openai-mixar`. Availability countries
 are intentionally left for the publisher to choose in the portal.
@@ -44,8 +49,9 @@ are intentionally left for the publisher to choose in the portal.
 4. The Codex runtime plus real Mixar QA workflow is now tested (see
    `VERIFICATION.md`). Still test clean installation in the ChatGPT desktop UI,
    setup in both a new and an existing conversation, and all eight review cases.
-   Codex CLI 0.164.0 discovers the two skills and MCP server but reports the
-   documented onboarding extension as null; invoke `mixar-setup` manually there.
+   Installed in Codex CLI 0.164.0, the package reports `mixar-setup` as its
+   onboarding skill (a not-installed `plugin/read` reports null); the automatic
+   post-install setup flow is not yet tested.
 5. Record the working flow and host a reviewer-accessible video. Add its real
    URL at `extensions.com.openai.review.demo_recording_url` in the manifest,
    rebuild, and verify access while signed out. Never use a placeholder URL.
@@ -66,6 +72,11 @@ are intentionally left for the publisher to choose in the portal.
 The live tool catalog is the review surface, including `execute_bpy_script`
 and native UI actions. Review their schemas, descriptions and actual behavior;
 do not assume the manifest or a complete set of annotations proves approval.
+
+## Questions for OpenAI
+
+- Do portable (root `plugin.json`) plugins get their full MCP tool set in the
+  model's context in Codex, and is a >32-tool server supported?
 
 ## Portal steps
 

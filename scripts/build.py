@@ -8,7 +8,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-from validate import ROOT, validate
+from validate import LAUNCH, ROOT, SERVER, validate
 
 
 def main():
@@ -29,9 +29,9 @@ def main():
             relative = path.relative_to(ROOT).as_posix()
             if relative == '.mcp.json' and args.platform == 'windows':
                 config = json.loads(data)
-                server = config['mcpServers']['mixar_plugin']
+                server = config['mcpServers'][SERVER]
                 server['command'] = 'cmd.exe'
-                server['args'] = ['/d', '/s', '/c', '""bin/mixar-mcp.cmd""']
+                server['args'] = LAUNCH['cmd.exe']
                 data = (json.dumps(config, indent=2) + '\n').encode()
             info = zipfile.ZipInfo(relative, date_time=(2026, 1, 1, 0, 0, 0))
             info.create_system = 3

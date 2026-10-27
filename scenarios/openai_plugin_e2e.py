@@ -61,6 +61,21 @@ def set_mcp(qa, enabled):
     qa.press('ESC')
 
 
+async def scene_tools_ready(host, timeout=20):
+    """After MCP is re-enabled, mixar_status answers before Mixar's UI controller
+    re-registers; scene-tab tools return not_ready until it does. Wait (bounded)
+    for a read-only scene call instead of failing on that documented transient."""
+    deadline = asyncio.get_running_loop().time() + timeout
+    while True:
+        result = await host.call('mixar_scenes', allow_error=True)
+        if not result.get('isError'):
+            return payload(result)['scenes']
+        error = (result.get('structuredContent') or {}).get('result', {})
+        assert error.get('error_type') == 'not_ready', result
+        assert asyncio.get_running_loop().time() < deadline, 'Scene tools never became ready'
+        await asyncio.sleep(0.5)
+
+
 def save_images(items, out):
     saved = []
     for item in items:
@@ -206,6 +221,7 @@ or scene changes. Keep the tab open for the QA harness.''')
         ensure_agent_access(qa, mode='mcp')
         status = payload(await host.call('mixar_status'))
         assert status['instance_id'] == expected_instance
+        assert {s['session'] for s in await scene_tools_ready(host)} >= initial_ids
         report['steps'].append('MCP disabled via UI rejects write; re-enabled connection recovers')
         report['passed'] = True
         report['stalls_before'] = stalls_before
@@ -213,7 +229,7 @@ or scene changes. Keep the tab open for the QA harness.''')
     finally:
         if hasattr(host, 'thread') and initial_ids:
             set_mcp(qa, True)
-            tabs = payload(await host.call('mixar_scenes'))['scenes']
+            tabs = await scene_tools_ready(host)
             owned = [s['session'] for s in tabs if s['session'] not in initial_ids and s['name'] == scene_name]
             for session in owned:
                 await host.call('mixar_scene_close', {'session': session, 'contents': 'discard'})

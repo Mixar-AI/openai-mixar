@@ -1,6 +1,6 @@
 {
   "name": "mixar",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Create, edit, inspect, render and export 3D content in the Mixar desktop app. Requires Mixar 4.2.1 or newer on the same computer, signed in with Connect MCP enabled.",
   "author": {
     "name": "Adeveda Enterprises Private Limited",
@@ -76,7 +76,7 @@
         "commerce_description": "Uses features and credits already available in the signed-in Mixar account. Does not sell digital goods, purchase credits, initiate subscriptions or provide checkout."
       },
       "publication": {
-        "release_notes": "Fix Codex MCP startup with plugin-relative paths and a distinct server name; add isolated QA-harness replay."
+        "release_notes": "Packaging update: removes the requires_local_executor flag, which applies only to plugins without an MCP server, and keeps the .codex-plugin/plugin.json and .mcp.json layout. No change to tools, skills, listing text or the local MCP launch."
       }
     }
   },
@@ -106,7 +106,6 @@
     "composerIcon": "./assets/mixar.svg",
     "logo": "./assets/mixar.svg"
   },
-  "requires_local_executor": true,
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "repository": "https://github.com/Mixar-AI/openai-mixar"
