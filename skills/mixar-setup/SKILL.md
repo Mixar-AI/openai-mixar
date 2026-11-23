@@ -8,7 +8,7 @@ description: Set up or troubleshoot this plugin's local connection to the Mixar 
 Use this workflow for plugin setup or a connection problem. Do not create or
 edit scene content as a setup test.
 
-1. Explain that Mixar 4.2.1 or newer and the ChatGPT/Codex desktop client must run
+1. Explain that Mixar 4.3.6 or newer and the ChatGPT/Codex desktop client must run
    on the same computer, in a local thread. The plugin does not install Mixar.
 2. Discover this plugin's `mixar_status` tool and call it. If it is absent, try
    `mixar_ui_context`. If neither exists, troubleshoot the launcher using
