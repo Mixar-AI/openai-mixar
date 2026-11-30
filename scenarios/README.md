@@ -24,8 +24,8 @@ BUILD=/private/tmp/mixar-openai-replay/Mixar.app \
 python3 ../mixar-qa-harness/driver/qa_client.py --port 4961 agent-access mcp
 ```
 
-Use a build containing the tool-annotation correction described in
-`../VERIFICATION.md`. If testing a Python overlay in a snapshot, record exactly
+Use Mixar 4.3.6 or newer (the first release with the tool-annotation and
+response-minimization fixes). If testing a Python overlay in a snapshot, record exactly
 which files were copied; do not call it an unmodified release-app test.
 
 From this plugin checkout, build the archive and install a temporary copy:
@@ -33,7 +33,7 @@ From this plugin checkout, build the archive and install a temporary copy:
 ```sh
 python scripts/build.py
 python scripts/install_qa_plugin.py \
-  --archive dist/mixar-openai-0.1.2-macos.zip \
+  --archive dist/mixar-openai-0.1.3-macos.zip \
   --out /private/tmp/mixar-openai-replay/marketplace \
   --name mixar-harness-replay \
   --launcher /private/tmp/mixar-openai-replay/connector/mixar-mcp \

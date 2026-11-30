@@ -1,5 +1,22 @@
 # Verification
 
+## 0.1.3: requires Mixar 4.3.6
+
+Version 0.1.3 changes only the stated minimum Mixar version (4.2.1 → 4.3.6) in
+the manifest, README and setup skill, and the release notes. Tools, skills,
+layout and launch configuration are unchanged from 0.1.2.
+
+Mixar 4.3.6 (released October 28, 2026) is the first release containing the
+explicit `openWorldHint` on every local tool and the response minimization
+(billing receipts and request IDs moved out of model-visible results; the
+backend half is deployed to production). The installed 4.3.6 release bundle was
+inspected and contains both client changes.
+
+On October 28 and again on November 24, 2026 `scripts/validate.py`, `scripts/test_launcher.py`,
+`scripts/check_codex.py` and `scripts/build.py` passed. The live annotation audit
+and the model-driven replay have not yet been re-run against the 4.3.6 release
+app.
+
 ## 0.1.2: compatibility layout kept
 
 Version 0.1.2 keeps 0.1.1's `.codex-plugin/plugin.json` + `.mcp.json` and launch
