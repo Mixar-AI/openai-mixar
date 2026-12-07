@@ -23,7 +23,7 @@ def main():
     for directory in ('bin', 'skills', 'assets', 'licenses'):
         files += [p for p in (ROOT / directory).rglob('*') if p.is_file()]
     with zipfile.ZipFile(dest, 'w', compression=zipfile.ZIP_DEFLATED) as archive:
-        for path in sorted(files):
+        for path in sorted(files, key=lambda p: p.relative_to(ROOT).as_posix()):
             assert not path.is_symlink(), f'Symlink refused: {path}'
             data = path.read_bytes()
             relative = path.relative_to(ROOT).as_posix()

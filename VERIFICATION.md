@@ -1,5 +1,90 @@
 # Verification
 
+## 0.2.0 OpenAI desktop review, December 7, 2026
+
+The packaged macOS plugin returned **114 tools** over MCP stdio to a client
+identifying as `codex-mcp-client`. Native UI control was enabled. The single
+JSON-RPC response below includes every tool, its complete input schema, its
+annotations and its metadata. The response has no continuation cursor.
+
+| Reviewer artifact | What it shows |
+| --- | --- |
+| [Full tools/list response](docs/qa/2026-12-07/tools-list.json) | 20 separate generation submissions, 20 corresponding parameter lookups, and the rest of the connected desktop catalog |
+| [Read-only replay](docs/qa/2026-12-07/read-only.json) | Before/after fingerprints for all 61 advertised read-only tools, including 56 served through the backend |
+| [Wallet read](docs/qa/2026-12-07/balance-read.json) | PostgreSQL enforced a read-only transaction. A missing wallet returned zero and stayed absent. A funded account returned two credits. |
+| [Named submission and retry](docs/qa/2026-12-07/queue-control.json) | Three calls to `queue_image_gen` sharing one request ID left one pending job in Redis and one completed MCP receipt. No provider ran. |
+
+**Tested revisions.** The final package was built from `49566f28f4c03ba9a751b36c1c9b32f212dc5903`.
+The desktop connector was `3b563ff7b55377150bd273bf2a6e4eb8ac078196` and the backend was
+`6f783e3fac2c6915fcac88c28291b6c3d6975fa8`. All files in the final macOS archive matched the unpacked installation used
+in both live replays byte for byte. The final macOS ZIP SHA-256 is
+`686e7f1d7368aeaf346e9376205e0fc88710052f0523c7bd4cb4d5110e58ad6d`.
+The Windows package SHA-256 is `560877c2f87bfa6909f8a57e33ec823262b04b03912b0505bb7b171def0ac557`.
+
+**Method.** The Mixar QA harness drove a macOS 4.5.5 development app with the
+branch's connector and affected Python modules in an isolated app bundle. The
+app signed in to a disposable loopback backend with PostgreSQL and Redis. The
+test invoked the unpacked macOS ZIP through its own MCP configuration. Process
+environment variables selected the fixture's installed launcher and discovery
+directory. Codex CLI 0.174.0 also read the package and recognized its MCP server
+and two skills.
+
+The harness saved a clean project and inspected live scene tabs, session IDs,
+chat state, selected objects, mesh vertices and faces, transforms, material
+assignments, rules, the current frame, and the document's dirty flag. An independent
+reader compared row counts and hashes of row contents across all 69 tables in
+the fixture's public and config schemas before and after each call. Operation
+history files were fingerprinted around each call, and the saved project file was
+hashed before and after the whole matrix. Every comparison matched. Native UI
+observation can create transient handles. Requests also use transport bookkeeping
+and diagnostic logs. These are outside the project and account data comparison.
+
+The missing-ID regression was exercised in the live app before its identity
+timer could run. Two listings left the new tab's session ID empty. Separate
+checks rejected the two former generic tool names, a submission with an
+unrelated job selector, and a video submission missing explicit user intent.
+The non-dispatching queue control ran separately after all read-only checks.
+The six tools that can persist or restore image captures advertise
+`readOnlyHint: false`. Native UI input advertises `destructiveHint: true`.
+
+The read matrix includes domain outcomes such as an unrigged mesh, an empty
+asset library, and missing prior receipts. Documentation search used a local
+test embedding and a seeded document with the actual pgvector retrieval.
+The image submission used a local queue fixture with provider dispatch disabled.
+The backend suite checked dispatch binding for **all 20** job types. Real provider
+delivery, full Windows/Linux Mixar GUI sessions and installation in the ChatGPT desktop
+UI remain untested. Native launcher tests and archive validation cover macOS, Windows and Linux.
+
+### Upgrade and rollback
+
+Release the backend first, then the desktop connector. Keep OpenAI plugin 0.1.3
+available to users on older desktops. Publish 0.2.0 when its users can install a
+desktop that supports `generation_operations_v1`. To roll back, switch affected
+users to 0.1.3 before withdrawing either runtime dependency.
+
+| Combination | Result |
+| --- | --- |
+| OpenAI 0.1.3, previous Mac desktop 4.5.5, upgraded backend | The original catalog listed 73 tools with native UI input off. A generic image parameter lookup and a live scene inspection both succeeded. |
+| OpenAI 0.1.3, upgraded desktop and backend | The generic image parameter lookup succeeded. The catalog listed 76 tools with native UI input on. |
+| OpenAI 0.2.0, previous 4.5.5 launcher | The launcher rejected the new option before opening a connection. |
+| OpenAI 0.2.0, upgraded desktop and backend | All 114 tool definitions matched the original review capture byte for byte. The 61 read-only calls preserved the measured state. Three submissions with the same request ID left one pending local job and one completed receipt. |
+| Claude scene plugin, upgraded desktop and backend | The catalog listed 65 tools. Direct and scripted generation attempts in all six tested categories were refused. The approved cube edit and preview succeeded and the account retained both fixture credits. |
+
+The desktop regressions simulate an older backend returning HTTP 404 while
+a valid OpenAI catalog is cached. The connector reports that an update is required
+and makes no fallback request. Backend tests also verify that scene calls aimed at
+an older desktop are refused before creating a receipt or charging credits.
+
+The final focused suites passed 310 backend tests and 476 desktop tests with six
+platform-specific skips. Native Windows CI exercised the exact `.mcp.json` command
+in the extracted Windows archive from a directory containing spaces and parentheses.
+It verified the operation flag, stdout, stderr and exit code. The earlier quoted
+Windows command failed this test.
+
+[Mixed-version and Claude results](docs/qa/2026-12-07/rollout.json)
+
+[Replay scenario](scenarios/review_read_only.py) · [OpenAI Plugin Guidelines](https://developers.openai.com/plugins/plugin-guidelines)
+
 ## 0.1.3: requires Mixar 4.3.6
 
 Version 0.1.3 changes only the stated minimum Mixar version (4.2.1 → 4.3.6) in

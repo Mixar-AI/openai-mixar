@@ -15,7 +15,7 @@ see [VERIFICATION.md](VERIFICATION.md). `scripts/validate.py` refuses a root
 
 ## Requirements
 
-- Mixar 4.3.6 or newer on the same computer, signed in with profile menu >
+- Mixar with the per-operation generation connector on the same computer, signed in with profile menu >
   **Connect MCP** enabled. Open Mixar once so it writes its launcher.
 - A ChatGPT/Codex client supporting local plugins and a locally running thread.
   This integration cannot connect a browser-only or remote session to your Mac.
@@ -89,7 +89,7 @@ python3.12 -m venv .venv
 .venv/bin/python scripts/build.py
 ```
 
-The build creates `dist/mixar-openai-0.1.3-macos.zip` and a SHA-256 sidecar.
+The build creates `dist/mixar-openai-0.2.0-macos.zip` and a SHA-256 sidecar.
 An explicit allowlist excludes developer scripts, tests, evidence, schemas,
 Git metadata and local configuration. No credentials or lifecycle hooks ship.
 Each archive has one plugin at its root and preserved Unix file permissions.
@@ -119,12 +119,11 @@ export, independent state checks, screenshots and MCP-off write rejection.
 
 ## Platforms
 
-The default source package and ZIP use `/bin/sh` on macOS. Linux can use the same
-POSIX adapter if a compatible local host is available; a Linux desktop install
-has not been validated. `scripts/build.py --platform windows` produces a separate
-Windows candidate using `cmd.exe` and `bin/mixar-mcp.cmd`; it needs real Windows
-ChatGPT/Codex validation. Do not submit the macOS archive as a Windows package
-or claim one archive automatically switches launch commands across platforms.
+The default source package and macOS ZIP use `/bin/sh`. Linux uses the same POSIX
+adapter. Build the Windows ZIP with `scripts/build.py --platform windows`. Its manifest
+starts `bin\mixar-mcp.cmd` with native `cmd.exe` from the installed plugin directory.
+CI verifies the launcher on each platform. The full desktop replay covers macOS.
+[Platform coverage and upgrade results](VERIFICATION.md)
 
 ## Submit
 

@@ -11,7 +11,7 @@ set "LAUNCHER=%USERPROFILE%\.mixar\connector\mixar-mcp.cmd"
 
 :check
 if not exist "%LAUNCHER%" goto missing
-call "%LAUNCHER%" %*
+call "%LAUNCHER%" --generation-operations %*
 exit /b %ERRORLEVEL%
 
 :nohome

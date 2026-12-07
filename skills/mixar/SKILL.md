@@ -35,7 +35,7 @@ with `mixar_scene_new`, never `bpy.data.scenes.new`. Use `mixar_scenes` and
   A script's success message is not visual verification.
 - Choose scripts, existing assets or AI generation to fit the user's request.
   Search the asset library for reusable props and plants when useful.
-- Read `get_generation_params` before generation and use its current schema.
+- Read the matching parameter tool before generation. For example, `get_tripo_rig_params` lists current rig options and `queue_tripo_rig` submits the rig job. Pass fields directly to the queue tool.
   Respect the user's spend limit. Generation and `create_layered_material`
   consume existing Mixar credits; check the catalog or `mixar_tool_quote` and
   ask when a material spend decision is not already authorized.

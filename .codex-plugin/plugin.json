@@ -1,7 +1,7 @@
 {
   "name": "mixar",
-  "version": "0.1.3",
-  "description": "Create, edit, inspect, render and export 3D content in the Mixar desktop app. Requires Mixar 4.3.6 or newer on the same computer, signed in with Connect MCP enabled.",
+  "version": "0.2.0",
+  "description": "Create, edit, inspect, render and export 3D content in the Mixar desktop app. Requires Mixar with the per-operation generation connector on the same computer, signed in with Connect MCP enabled.",
   "author": {
     "name": "Adeveda Enterprises Private Limited",
     "email": "support@mixar.app",
@@ -50,7 +50,7 @@
             {
               "description": "Inspect generation options without spending credits",
               "prompt": "Show the available image-to-3D generation options and my Mixar credit balance. Do not generate anything yet.",
-              "tools_triggered": "mixar_guide, get_generation_params, mixar_credit_balance",
+              "tools_triggered": "mixar_guide, get_model_3d_params, get_image_to_3d_params, mixar_credit_balance",
               "expected_behavior": "Read the current catalog and balance, explain available options, and queue no job. Do not initiate a purchase or promote a subscription."
             }
           ],
@@ -76,14 +76,14 @@
         "commerce_description": "Uses features and credits already available in the signed-in Mixar account. Does not sell digital goods, purchase credits, initiate subscriptions or provide checkout."
       },
       "publication": {
-        "release_notes": "Requires Mixar 4.3.6 or newer, the first release that publishes all three tool annotations on every local tool and keeps billing receipts and request IDs out of tool results. No change to tools, skills, package layout or the local MCP launch."
+        "release_notes": "Each generation operation now has its own tool and parameter lookup. Requires the Mixar desktop connector with per-operation generation support."
       }
     }
   },
   "interface": {
     "displayName": "Mixar",
     "shortDescription": "Create and edit 3D scenes",
-    "longDescription": "Work with 3D scenes in the Mixar desktop app: inspect objects, build and edit geometry, apply materials, generate assets, rig and animate, render previews, and export for game engines or the web. Intended for artists, designers and game developers. Requires Mixar 4.3.6 or newer installed on the same computer, signed in with Connect MCP enabled, and an internet connection for backend tools. Scene edits affect the selected Mixar scene tab. Generation uses the existing Mixar account's credits. Runs locally in a desktop thread; it cannot control a Mixar installation from a web-only or remote session.",
+    "longDescription": "Work with 3D scenes in the Mixar desktop app: inspect objects, build and edit geometry, apply materials, generate assets, rig and animate, render previews, and export for game engines or the web. Intended for artists, designers and game developers. Requires Mixar with the per-operation generation connector installed on the same computer, signed in with Connect MCP enabled, and an internet connection for backend tools. Scene edits affect the selected Mixar scene tab. Generation uses the existing Mixar account's credits. Runs locally in a desktop thread; it cannot control a Mixar installation from a web-only or remote session.",
     "developerName": "Adeveda Enterprises Private Limited",
     "category": "Productivity",
     "capabilities": [

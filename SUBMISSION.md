@@ -40,12 +40,11 @@ are intentionally left for the publisher to choose in the portal.
 2. Complete developer/business verification and use an organization owner or
    a member with Apps Management Write. The portal's verified identity controls
    the displayed publisher; ensure it matches Adeveda/Mixar.
-3. Done: Mixar 4.3.6 (released October 28, 2026) is the first release with
-   explicit `openWorldHint` on every local tool and with billing receipts and
-   request IDs kept out of model-visible results; the manifest, README and setup
-   skill require it. Before submission, re-run the annotation audit
-   (`scripts/live_smoke.py`) against the installed release app with the optional
-   UI tools enabled.
+3. Supply the [full tools/list response](docs/qa/2026-12-07/tools-list.json) and
+   [read-only test evidence](docs/qa/2026-12-07/read-only.json) from the 0.2.0
+   review build. The reviewer needs the matching desktop connector and the
+   backend serving the operations-v1 endpoint. Release both before making
+   the plugin available to users. See [verification](VERIFICATION.md).
 4. The Codex runtime plus real Mixar QA workflow is now tested (see
    `VERIFICATION.md`). Still test clean installation in the ChatGPT desktop UI,
    setup in both a new and an existing conversation, and all eight review cases.

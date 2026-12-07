@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,7 +37,7 @@ class LauncherTest(unittest.TestCase):
             stub.chmod(0o755)
             result = self.invoke(stub, 'argument with spaces', '$literal', ';literal')
         self.assertEqual(result.returncode, 7)
-        self.assertEqual(result.stdout, 'argument with spaces\n$literal\n;literal\n')
+        self.assertEqual(result.stdout, '--generation-operations\nargument with spaces\n$literal\n;literal\n')
         self.assertEqual(result.stderr, 'diagnostic\n')
 
     def test_plugin_root_with_spaces(self):
@@ -58,6 +59,28 @@ class LauncherTest(unittest.TestCase):
             result = self.invoke(stub)
         self.assertEqual(result.returncode, 1)
         self.assertEqual(result.stdout, '')
+
+
+@unittest.skipUnless(sys.platform == 'win32', 'requires native cmd.exe')
+class WindowsArchiveLauncherTest(unittest.TestCase):
+    def test_packaged_command_hands_off_with_exit_status_and_clean_stdout(self):
+        version = json.loads((ROOT / '.codex-plugin/plugin.json').read_text())['version']
+        archive = ROOT / 'dist' / f'mixar-openai-{version}-windows.zip'
+        if not archive.exists():
+            subprocess.run([sys.executable, 'scripts/build.py', '--platform', 'windows'], cwd=ROOT, check=True)
+        with tempfile.TemporaryDirectory(prefix='mixar review ') as folder:
+            root = Path(folder) / 'installed (copy)'
+            with zipfile.ZipFile(archive) as bundle:
+                bundle.extractall(root)
+            server = json.loads((root / '.mcp.json').read_text())['mcpServers']['mixar_plugin']
+            stub = Path(folder) / 'installed launcher.cmd'
+            stub.write_text('@echo off\necho %1\necho diagnostic 1>&2\nexit /b 7\n')
+            launch = [server['command'], *server['args']]
+            result = subprocess.run(launch, cwd=root / server['cwd'], capture_output=True, text=True,
+                                    timeout=10, env=dict(os.environ, MIXAR_MCP_LAUNCHER=str(stub)))
+            self.assertEqual(result.returncode, 7, result.stderr)
+            self.assertEqual(result.stdout.strip(), '--generation-operations')
+            self.assertEqual(result.stderr.strip(), 'diagnostic')
 
 
 if __name__ == '__main__':

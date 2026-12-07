@@ -12,4 +12,4 @@ if [ ! -x "$launcher" ]; then
     echo "Enable profile menu > Connect MCP, then restart the plugin connection." >&2
     exit 1
 fi
-exec "$launcher" "$@"
+exec "$launcher" --generation-operations "$@"

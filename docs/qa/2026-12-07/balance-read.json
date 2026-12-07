@@ -1,0 +1,7 @@
+{
+  "transaction_read_only": "on",
+  "absent_wallet_rows_before": 0,
+  "absent_balance": 0,
+  "absent_wallet_rows_after": 0,
+  "funded_balance": 2
+}
