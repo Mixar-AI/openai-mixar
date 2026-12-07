@@ -12,13 +12,14 @@ annotations and its metadata. The response has no continuation cursor.
 | [Full tools/list response](docs/qa/2026-12-07/tools-list.json) | 20 separate generation submissions, 20 corresponding parameter lookups, and the rest of the connected desktop catalog |
 | [Read-only replay](docs/qa/2026-12-07/read-only.json) | Before/after fingerprints for all 61 advertised read-only tools, including 56 served through the backend |
 | [Wallet read](docs/qa/2026-12-07/balance-read.json) | PostgreSQL enforced a read-only transaction. A missing wallet returned zero and stayed absent. A funded account returned two credits. |
-| [Named submission and retry](docs/qa/2026-12-07/queue-control.json) | Two calls to `queue_image_gen` sharing one request ID left one pending job in Redis and one completed MCP receipt. No provider ran. |
+| [Named submission and retry](docs/qa/2026-12-07/queue-control.json) | Three calls to `queue_image_gen` sharing one request ID left one pending job in Redis and one completed MCP receipt. No provider ran. |
 
-**Tested revisions.** The packaged plugin source was `bc0200ef1763637a680acc661c613ca115900823`.
-The desktop branch was `99470b20c07bcc7dd823174eec0b54afd3aedb8a` and the backend branch was
-`ea4b6f2acf52289c65ebb795657dfc434f9b6ff5`. The macOS ZIP SHA-256 was
-`a22d722acd2b15b626cd9025651715bcdcb4bb8107fb9ed7651dc3061ee6d41d`.
-Subsequent plugin commits add the replay, reviewer evidence and submission notes.
+**Tested revisions.** The final package was built from `49566f28f4c03ba9a751b36c1c9b32f212dc5903`.
+The desktop connector was `3b563ff7b55377150bd273bf2a6e4eb8ac078196` and the backend was
+`6f783e3fac2c6915fcac88c28291b6c3d6975fa8`. All files in the final macOS archive matched the unpacked installation used
+in both live replays byte for byte. The final macOS ZIP SHA-256 is
+`686e7f1d7368aeaf346e9376205e0fc88710052f0523c7bd4cb4d5110e58ad6d`.
+The Windows package SHA-256 is `560877c2f87bfa6909f8a57e33ec823262b04b03912b0505bb7b171def0ac557`.
 
 **Method.** The Mixar QA harness drove a macOS 4.5.5 development app with the
 branch's connector and affected Python modules in an isolated app bundle. The
@@ -51,8 +52,36 @@ asset library, and missing prior receipts. Documentation search used a local
 test embedding and a seeded document with the actual pgvector retrieval.
 The image submission used a local queue fixture with provider dispatch disabled.
 The backend suite checked dispatch binding for **all 20** job types. Real provider
-delivery, native Windows/Linux execution, and installation in the ChatGPT desktop
-UI were outside this run. The macOS, Windows and Linux packages passed archive validation.
+delivery, full Windows/Linux Mixar GUI sessions and installation in the ChatGPT desktop
+UI remain untested. Native launcher tests and archive validation cover macOS, Windows and Linux.
+
+### Upgrade and rollback
+
+Release the backend first, then the desktop connector. Keep OpenAI plugin 0.1.3
+available to users on older desktops. Publish 0.2.0 when its users can install a
+desktop that supports `generation_operations_v1`. To roll back, switch affected
+users to 0.1.3 before withdrawing either runtime dependency.
+
+| Combination | Result |
+| --- | --- |
+| OpenAI 0.1.3, previous Mac desktop 4.5.5, upgraded backend | The original catalog listed 73 tools with native UI input off. A generic image parameter lookup and a live scene inspection both succeeded. |
+| OpenAI 0.1.3, upgraded desktop and backend | The generic image parameter lookup succeeded. The catalog listed 76 tools with native UI input on. |
+| OpenAI 0.2.0, previous 4.5.5 launcher | The launcher rejected the new option before opening a connection. |
+| OpenAI 0.2.0, upgraded desktop and backend | All 114 tool definitions matched the original review capture byte for byte. The 61 read-only calls preserved the measured state. Three submissions with the same request ID left one pending local job and one completed receipt. |
+| Claude scene plugin, upgraded desktop and backend | The catalog listed 65 tools. Direct and scripted generation attempts in all six tested categories were refused. The approved cube edit and preview succeeded and the account retained both fixture credits. |
+
+The desktop regressions simulate an older backend returning HTTP 404 while
+a valid OpenAI catalog is cached. The connector reports that an update is required
+and makes no fallback request. Backend tests also verify that scene calls aimed at
+an older desktop are refused before creating a receipt or charging credits.
+
+The final focused suites passed 310 backend tests and 476 desktop tests with six
+platform-specific skips. Native Windows CI exercised the exact `.mcp.json` command
+in the extracted Windows archive from a directory containing spaces and parentheses.
+It verified the operation flag, stdout, stderr and exit code. The earlier quoted
+Windows command failed this test.
+
+[Mixed-version and Claude results](docs/qa/2026-12-07/rollout.json)
 
 [Replay scenario](scenarios/review_read_only.py) · [OpenAI Plugin Guidelines](https://developers.openai.com/plugins/plugin-guidelines)
 

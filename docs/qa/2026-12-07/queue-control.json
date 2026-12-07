@@ -1,7 +1,7 @@
 {
   "tool": "queue_image_gen",
   "dispatched": true,
-  "calls_with_same_request_id": 2,
+  "calls_with_same_request_id": 3,
   "completed_mcp_receipts": 1,
   "queue_store": "Redis",
   "queue_job_count_after_replay": 1,

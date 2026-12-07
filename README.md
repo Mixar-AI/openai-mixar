@@ -119,12 +119,11 @@ export, independent state checks, screenshots and MCP-off write rejection.
 
 ## Platforms
 
-The default source package and ZIP use `/bin/sh` on macOS. Linux can use the same
-POSIX adapter if a compatible local host is available; a Linux desktop install
-has not been validated. `scripts/build.py --platform windows` produces a separate
-Windows candidate using `cmd.exe` and `bin/mixar-mcp.cmd`; it needs real Windows
-ChatGPT/Codex validation. Do not submit the macOS archive as a Windows package
-or claim one archive automatically switches launch commands across platforms.
+The default source package and macOS ZIP use `/bin/sh`. Linux uses the same POSIX
+adapter. Build the Windows ZIP with `scripts/build.py --platform windows`. Its manifest
+starts `bin\mixar-mcp.cmd` with native `cmd.exe` from the installed plugin directory.
+CI verifies the launcher on each platform. The full desktop replay covers macOS.
+[Platform coverage and upgrade results](VERIFICATION.md)
 
 ## Submit
 
