@@ -36,7 +36,7 @@ class LauncherTest(unittest.TestCase):
             stub.chmod(0o755)
             result = self.invoke(stub, 'argument with spaces', '$literal', ';literal')
         self.assertEqual(result.returncode, 7)
-        self.assertEqual(result.stdout, 'argument with spaces\n$literal\n;literal\n')
+        self.assertEqual(result.stdout, '--generation-operations\nargument with spaces\n$literal\n;literal\n')
         self.assertEqual(result.stderr, 'diagnostic\n')
 
     def test_plugin_root_with_spaces(self):

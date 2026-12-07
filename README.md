@@ -15,7 +15,7 @@ see [VERIFICATION.md](VERIFICATION.md). `scripts/validate.py` refuses a root
 
 ## Requirements
 
-- Mixar 4.3.6 or newer on the same computer, signed in with profile menu >
+- Mixar with the per-operation generation connector on the same computer, signed in with profile menu >
   **Connect MCP** enabled. Open Mixar once so it writes its launcher.
 - A ChatGPT/Codex client supporting local plugins and a locally running thread.
   This integration cannot connect a browser-only or remote session to your Mac.
@@ -89,7 +89,7 @@ python3.12 -m venv .venv
 .venv/bin/python scripts/build.py
 ```
 
-The build creates `dist/mixar-openai-0.1.3-macos.zip` and a SHA-256 sidecar.
+The build creates `dist/mixar-openai-0.2.0-macos.zip` and a SHA-256 sidecar.
 An explicit allowlist excludes developer scripts, tests, evidence, schemas,
 Git metadata and local configuration. No credentials or lifecycle hooks ship.
 Each archive has one plugin at its root and preserved Unix file permissions.
