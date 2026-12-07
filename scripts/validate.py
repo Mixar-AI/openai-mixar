@@ -14,7 +14,7 @@ SERVER = 'mixar_plugin'
 # launcher argument stays relative; ${PLUGIN_ROOT} does not expand in .mcp.json.
 LAUNCH = {
     '/bin/sh': ['bin/mixar-mcp'],
-    'cmd.exe': ['/d', '/s', '/c', '""bin/mixar-mcp.cmd""'],
+    'cmd.exe': ['/d', '/c', r'bin\mixar-mcp.cmd'],
 }
 PORTABLE_REFUSED = (
     'Root plugin.json/mcp.json (portable layout) present. With any root plugin.json, '
@@ -102,7 +102,7 @@ def validate(root=ROOT):
     assert server['type'] == 'stdio' and server.get('cwd') == './'
     assert not server.get('env'), 'Release packages must not contain environment values'
     assert server['command'] in LAUNCH and server['args'] == LAUNCH[server['command']], server
-    launcher = server['args'][-1].strip('"')
+    launcher = server['args'][-1].replace('\\', '/')
     assert (root / launcher).is_file(), f'Missing launcher: {launcher}'
     print(f'PASS: layout, schema, listing, paths, assets, skills, MCP launch and eight review cases ({root.name})')
 
