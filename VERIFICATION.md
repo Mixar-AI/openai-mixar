@@ -1,5 +1,61 @@
 # Verification
 
+## 0.2.0 OpenAI desktop review, December 7, 2026
+
+The packaged macOS plugin returned **114 tools** over MCP stdio to a client
+identifying as `codex-mcp-client`. Native UI control was enabled. The single
+JSON-RPC response below includes every tool, its complete input schema, its
+annotations and its metadata. The response has no continuation cursor.
+
+| Reviewer artifact | What it shows |
+| --- | --- |
+| [Full tools/list response](docs/qa/2026-12-07/tools-list.json) | 20 separate generation submissions, 20 corresponding parameter lookups, and the rest of the connected desktop catalog |
+| [Read-only replay](docs/qa/2026-12-07/read-only.json) | Before/after fingerprints for all 61 advertised read-only tools, including 56 served through the backend |
+| [Wallet read](docs/qa/2026-12-07/balance-read.json) | PostgreSQL enforced a read-only transaction. A missing wallet returned zero and stayed absent. A funded account returned two credits. |
+| [Named submission and retry](docs/qa/2026-12-07/queue-control.json) | Two calls to `queue_image_gen` sharing one request ID left one pending job in Redis and one completed MCP receipt. No provider ran. |
+
+**Tested revisions.** The packaged plugin source was `bc0200ef1763637a680acc661c613ca115900823`.
+The desktop branch was `99470b20c07bcc7dd823174eec0b54afd3aedb8a` and the backend branch was
+`ea4b6f2acf52289c65ebb795657dfc434f9b6ff5`. The macOS ZIP SHA-256 was
+`a22d722acd2b15b626cd9025651715bcdcb4bb8107fb9ed7651dc3061ee6d41d`.
+Subsequent plugin commits add the replay, reviewer evidence and submission notes.
+
+**Method.** The Mixar QA harness drove a macOS 4.5.5 development app with the
+branch's connector and affected Python modules in an isolated app bundle. The
+app signed in to a disposable loopback backend with PostgreSQL and Redis. The
+test invoked the unpacked macOS ZIP through its own MCP configuration. Process
+environment variables selected the fixture's installed launcher and discovery
+directory. Codex CLI 0.174.0 also read the package and recognized its MCP server
+and two skills.
+
+The harness saved a clean project and inspected live scene tabs, session IDs,
+chat state, selected objects, mesh vertices and faces, transforms, material
+assignments, rules, the current frame, and the document's dirty flag. An independent
+reader compared row counts and hashes of row contents across all 69 tables in
+the fixture's public and config schemas before and after each call. Operation
+history files were fingerprinted around each call, and the saved project file was
+hashed before and after the whole matrix. Every comparison matched. Native UI
+observation can create transient handles. Requests also use transport bookkeeping
+and diagnostic logs. These are outside the project and account data comparison.
+
+The missing-ID regression was exercised in the live app before its identity
+timer could run. Two listings left the new tab's session ID empty. Separate
+checks rejected the two former generic tool names, a submission with an
+unrelated job selector, and a video submission missing explicit user intent.
+The non-dispatching queue control ran separately after all read-only checks.
+The six tools that can persist or restore image captures advertise
+`readOnlyHint: false`. Native UI input advertises `destructiveHint: true`.
+
+The read matrix includes domain outcomes such as an unrigged mesh, an empty
+asset library, and missing prior receipts. Documentation search used a local
+test embedding and a seeded document with the actual pgvector retrieval.
+The image submission used a local queue fixture with provider dispatch disabled.
+The backend suite checked dispatch binding for **all 20** job types. Real provider
+delivery, native Windows/Linux execution, and installation in the ChatGPT desktop
+UI were outside this run. The macOS, Windows and Linux packages passed archive validation.
+
+[Replay scenario](scenarios/review_read_only.py) · [OpenAI Plugin Guidelines](https://developers.openai.com/plugins/plugin-guidelines)
+
 ## 0.1.3: requires Mixar 4.3.6
 
 Version 0.1.3 changes only the stated minimum Mixar version (4.2.1 → 4.3.6) in

@@ -1,0 +1,12 @@
+{
+  "tool": "queue_image_gen",
+  "dispatched": true,
+  "calls_with_same_request_id": 2,
+  "completed_mcp_receipts": 1,
+  "queue_store": "Redis",
+  "queue_job_count_after_replay": 1,
+  "service": "image_gen",
+  "status": "pending",
+  "vendor_job_id": null,
+  "external_provider_dispatched": false
+}
