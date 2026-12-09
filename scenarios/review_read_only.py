@@ -124,6 +124,12 @@ async def replay(options):
         "    result=[first,*listed,s.mixie_session_id]\n"
         "finally:\n    bpy.data.scenes.remove(s)")
     assert missing_id == ["", "", "", ""]
+    # The desktop records setup edits on a timer. Keep their history writes
+    # outside the first tool's measurement, including on an empty QA profile.
+    qa.eval("bpy.context.view_layer.update()\nresult=True")
+    qa.wait("(lambda c: not c._dirty_scene_names and not c._dirty_context_scene)"
+            "(__import__('mixar.modules.operation_history.core.capture_service', fromlist=['_capture_tick']))",
+            timeout=15)
     # Establish a saved/clean baseline so even an empty undo push is observable.
     baseline = fixture / "review-scene.blend"
     qa.eval(f"bpy.ops.wm.save_as_mainfile(filepath={str(baseline)!r},check_existing=False)\nresult=True")
