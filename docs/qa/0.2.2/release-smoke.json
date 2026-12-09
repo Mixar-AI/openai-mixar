@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-09",
+  "package_version": "0.2.2",
+  "package_commit": "4d71716c53050dedb934c6dbe992b4674211763e",
+  "desktop_version": "4.5.7",
+  "desktop_release_commit": "599ce1c070dda8c20e21bc9b67805143077d7f29",
+  "backend_version": "3.3.20",
+  "backend_release_commit": "c80ab3279cfdd7b5a0b9876c87ac808ba7c0717e",
+  "production": {
+    "platform": "macOS arm64",
+    "app_signature_verified": true,
+    "native_ui_control": true,
+    "mixar_status": {
+      "connected": true,
+      "tools": 114,
+      "queue_tools": 20,
+      "ui_observe_listed": true,
+      "ui_act_listed": true
+    },
+    "tools_list_sha256": "3ced3f98854a1bb23befcf22943a7123cd31e6a943ac02fd0a2b3542b3c53da6"
+  },
+  "isolated_qa": {
+    "platform": "macOS arm64",
+    "harness_commit": "702158b32250f4131ec9b546b88aac563078a4d9",
+    "runtime": "QA app bundle with desktop Python from the 4.5.7 release tag, QA configuration enabled and disposable PostgreSQL/Redis backend from the 3.3.20 release tag.",
+    "ui_off": {
+      "connected": true,
+      "tools": 111,
+      "queue_tools": 20,
+      "ui_observe_listed": false,
+      "ui_act_listed": false,
+      "ui_observe_suggested": true,
+      "ui_observe_refused": true
+    },
+    "ui_on": {
+      "connected": true,
+      "tools": 114,
+      "queue_tools": 20,
+      "ui_observe_listed": true,
+      "ui_act_listed": true,
+      "ui_observe_suggested": true
+    }
+  },
+  "archive_sha256": {
+    "mixar-openai-0.2.2-linux.zip": "970e37c212079e0c8f37f405bea3ea878fa6a4ba82e016c08a7718a93c7c6dae",
+    "mixar-openai-0.2.2-macos.zip": "970e37c212079e0c8f37f405bea3ea878fa6a4ba82e016c08a7718a93c7c6dae",
+    "mixar-openai-0.2.2-windows.zip": "8df2e8063984b579105f1344e8109ff973b343d7c81af38da04943f754889e66"
+  }
+}

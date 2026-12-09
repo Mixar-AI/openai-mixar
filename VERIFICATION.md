@@ -1,5 +1,13 @@
 # Verification
 
+## Plugin 0.2.2 on released Mixar 4.5.7 and backend 3.3.20
+
+On December 9 the packaged macOS launcher connected to the signed public app and production backend. With native UI control enabled it returned 114 tools, including 20 named generation operations and their 20 parameter tools. The complete response matched the QA capture byte for byte. Both generic names were refused. The live catalog marks `mixar_ui_act` destructive. Two scene listings preserved a missing session ID. [Full production tools/list](docs/qa/2026-12-07/tools-list.json) · [Release SHAs, archive hashes and UI checks](docs/qa/0.2.2/release-smoke.json)
+
+The Mixar QA harness ran the packaged macOS launcher against a disposable project and a backend using the two release tags. All 61 advertised read-only tools returned successfully. Scene and operation-history fingerprints matched around every call, all 69 database tables matched, and the saved file hash matched before and after the replay. With native UI control off the protocol list dropped to 111 tools. Catalog search still suggested an unavailable native tool, and calling it was refused. The packaged skill uses the connected tool list to determine availability. [Per-tool results](docs/qa/0.2.2/read-only.json)
+
+Codex recognized the MCP server and both skills. All three platform ZIPs passed archive validation. This run exercised the macOS host. Clean ChatGPT desktop onboarding, native Windows/Linux host testing on 0.2.2, and directory allowlisting are separate checks.
+
 ## Plugin 0.2.1 with public Mixar 4.5.7, December 9, 2026
 
 The macOS ZIP from plugin commit `fa189e22c65241b12319bdfaa813f578528cb7d6` connected through the installed, signature-verified arm64 app to production backend 3.3.20. With native UI control enabled, `mixar_status` reported connected. The [complete 114-tool response](docs/qa/2026-12-07/tools-list.json) matched the published review capture byte for byte (SHA-256 `3ced3f98854a1bb23befcf22943a7123cd31e6a943ac02fd0a2b3542b3c53da6`). It contains 20 operation-specific queue tools and 20 matching parameter tools. [Release smoke and revisions](docs/qa/2026-12-09/release-smoke.json)
