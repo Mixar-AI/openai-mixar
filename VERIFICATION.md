@@ -1,5 +1,18 @@
 # Verification
 
+## Plugin 0.2.1 with public Mixar 4.5.7, December 9, 2026
+
+The macOS ZIP from plugin commit `fa189e22c65241b12319bdfaa813f578528cb7d6` connected through the installed, signature-verified arm64 app to production backend 3.3.20. With native UI control enabled, `mixar_status` reported connected. The [complete 114-tool response](docs/qa/2026-12-07/tools-list.json) matched the published review capture byte for byte (SHA-256 `3ced3f98854a1bb23befcf22943a7123cd31e6a943ac02fd0a2b3542b3c53da6`). It contains 20 operation-specific queue tools and 20 matching parameter tools. [Release smoke and revisions](docs/qa/2026-12-09/release-smoke.json)
+
+The [candidate read-only replay](docs/qa/2026-12-09/candidate-read-only.json) used the same packaged launcher, a disposable Mac QA project and an isolated backend. All 61 advertised reads passed against scene state, saved project, operation history and 69 database tables. This replay used desktop change `6895b60ce` and backend change `75dd68414`. In public 4.5.7, turning native UI control off hides its input tools from `tools/list`, but catalog search can still suggest them. Repeat the opt-in checks when the desktop fix ships.
+
+| 0.2.1 ZIP | SHA-256 |
+| --- | --- |
+| macOS and Linux | `f8d67a962ea7a101779d975969ee077b9457df3104d0c8a0ef2f5602dac2900c` |
+| Windows | `33e3113e55f21e3dc8be55c8bb3cddda1168cf6eb80324c2a8e787b74e2cd8d4` |
+
+Codex recognized the MCP server and both skills. Native Windows/Linux host runs on this version, clean ChatGPT desktop onboarding, the hosted demo and OpenAI allowlisting remain pending.
+
 ## 0.2.0 OpenAI desktop review, December 7, 2026
 
 The packaged macOS plugin returned **114 tools** over MCP stdio to a client
@@ -222,7 +235,7 @@ verdict are checked in.
 - Earlier client regression run: 58 passed across `test_submission_annotations`,
   `test_ui_control_opt_in`, `test_scene_tabs` and `test_projects`.
 
-## Remaining release work
+## Earlier release checklist (before Mixar 4.5.7)
 
 - Ship the client annotation correction and repeat against the unmodified release
   app. The currently installed app omits `openWorldHint` on eight local tools.
