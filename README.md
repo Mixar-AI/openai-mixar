@@ -89,7 +89,7 @@ python3.12 -m venv .venv
 .venv/bin/python scripts/build.py
 ```
 
-The build creates `dist/mixar-openai-0.2.1-macos.zip` and a SHA-256 sidecar.
+The build creates `dist/mixar-openai-0.2.2-macos.zip` and a SHA-256 sidecar.
 An explicit allowlist excludes developer scripts, tests, evidence, schemas,
 Git metadata and local configuration. No credentials or lifecycle hooks ship.
 Each archive has one plugin at its root and preserved Unix file permissions.

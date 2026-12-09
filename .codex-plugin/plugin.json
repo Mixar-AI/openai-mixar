@@ -1,6 +1,6 @@
 {
   "name": "mixar",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Create, edit, inspect, render and export 3D content in the Mixar desktop app. Use Mixar Desktop 4.5.7 or later on the same computer, signed in with Connect MCP enabled.",
   "author": {
     "name": "Adeveda Enterprises Private Limited",
@@ -76,7 +76,7 @@
         "commerce_description": "Uses features and credits already available in the signed-in Mixar account. Does not sell digital goods, purchase credits, initiate subscriptions or provide checkout."
       },
       "publication": {
-        "release_notes": "Updated setup for Mixar Desktop 4.5.7. Each generation operation has its own submission tool and parameter lookup."
+        "release_notes": "Use Mixar Desktop 4.5.7 with separate generation tools. Interface tool discovery now follows the current connection's tool list."
       }
     }
   },
