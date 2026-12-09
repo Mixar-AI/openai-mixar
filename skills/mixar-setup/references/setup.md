@@ -1,6 +1,6 @@
 # Setup and recovery
 
-Install Mixar with the per-operation generation connector from https://www.mixar.app and open it once.
+Install Mixar Desktop 4.5.7 or later from https://www.mixar.app and open it once.
 Sign in inside Mixar, then open profile menu > **Connect MCP** > **Turn on**.
 The app writes its MCP launcher for the current OS user. Restart the plugin's
 MCP connection or start a new local conversation after installation.

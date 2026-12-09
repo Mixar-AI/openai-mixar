@@ -1,0 +1,35 @@
+{
+  "desktop": "4.5.7",
+  "desktop_source": "599ce1c070dda8c20e21bc9b67805143077d7f29",
+  "backend": "3.3.20",
+  "backend_release_commit": "c80ab3279cfdd7b5a0b9876c87ac808ba7c0717e",
+  "platform": "macOS arm64",
+  "public_download_platforms": [
+    "mac",
+    "windows",
+    "linux"
+  ],
+  "code_signature": "valid on disk",
+  "native_ui_control": true,
+  "package": "0.2.1",
+  "package_commit": "fa189e22c65241b12319bdfaa813f578528cb7d6",
+  "production_status": {
+    "tool_count": 114,
+    "named_queues": 20,
+    "listed_generic": [],
+    "listed_ui_act": true,
+    "protocol_version": "2025-11-25",
+    "status": "connected"
+  },
+  "isolated_qa": {
+    "desktop_commit": "6895b60ce69d012f7c04cc4d886d596a81add50e",
+    "backend_commit": "75dd6841480a1bdbbdcefbfedf981900541a6b00",
+    "connector_modes_harness_commit": "c24863054f4fc44d13f60e4455363536e36cb0b7"
+  },
+  "archive_sha256": {
+    "mixar-openai-0.2.1-linux.zip": "f8d67a962ea7a101779d975969ee077b9457df3104d0c8a0ef2f5602dac2900c",
+    "mixar-openai-0.2.1-macos.zip": "f8d67a962ea7a101779d975969ee077b9457df3104d0c8a0ef2f5602dac2900c",
+    "mixar-openai-0.2.1-windows.zip": "33e3113e55f21e3dc8be55c8bb3cddda1168cf6eb80324c2a8e787b74e2cd8d4"
+  },
+  "production_tools_list_sha256": "3ced3f98854a1bb23befcf22943a7123cd31e6a943ac02fd0a2b3542b3c53da6"
+}

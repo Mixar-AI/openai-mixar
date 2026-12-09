@@ -5,7 +5,7 @@ description: Create, inspect, edit, texture, rig, animate, render or export 3D c
 
 # Work in Mixar
 
-Mixar is a desktop 3D editor built on Blender 5.2. The packaged MCP connection
+Mixar is a desktop 3D editor built on Blender. The packaged MCP connection
 uses the user's installed app and signed-in account. Tools may be cached while
 the app is unavailable; a tool listing alone does not prove readiness.
 
@@ -20,6 +20,9 @@ Call `mixar_guide` and then its relevant topic (build, generate, characters,
 environments, materials, delivery, limits or recovery). The live guide and tool
 schemas describe the installed version. Tool prefixes depend on the host;
 discover the tools belonging to this plugin's `mixar_plugin` server.
+Use native UI tools only when the connected server lists them. On Mixar 4.5.7,
+`mixar_tool_catalog` search can suggest interface tools even when the user
+has turned interface control off. Continue with the available scene tools.
 
 Read `scene_overview`, then `scene_hierarchy` or `get_object_details` as needed.
 Each connection targets one scene tab. Separate work belongs in a tab created
