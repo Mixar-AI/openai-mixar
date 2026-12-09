@@ -1,7 +1,7 @@
 {
   "name": "mixar",
-  "version": "0.2.0",
-  "description": "Create, edit, inspect, render and export 3D content in the Mixar desktop app. Requires Mixar with the per-operation generation connector on the same computer, signed in with Connect MCP enabled.",
+  "version": "0.2.1",
+  "description": "Create, edit, inspect, render and export 3D content in the Mixar desktop app. Use Mixar Desktop 4.5.7 or later on the same computer, signed in with Connect MCP enabled.",
   "author": {
     "name": "Adeveda Enterprises Private Limited",
     "email": "support@mixar.app",
@@ -76,14 +76,14 @@
         "commerce_description": "Uses features and credits already available in the signed-in Mixar account. Does not sell digital goods, purchase credits, initiate subscriptions or provide checkout."
       },
       "publication": {
-        "release_notes": "Each generation operation now has its own tool and parameter lookup. Requires the Mixar desktop connector with per-operation generation support."
+        "release_notes": "Updated setup for Mixar Desktop 4.5.7. Each generation operation has its own submission tool and parameter lookup."
       }
     }
   },
   "interface": {
     "displayName": "Mixar",
     "shortDescription": "Create and edit 3D scenes",
-    "longDescription": "Work with 3D scenes in the Mixar desktop app: inspect objects, build and edit geometry, apply materials, generate assets, rig and animate, render previews, and export for game engines or the web. Intended for artists, designers and game developers. Requires Mixar with the per-operation generation connector installed on the same computer, signed in with Connect MCP enabled, and an internet connection for backend tools. Scene edits affect the selected Mixar scene tab. Generation uses the existing Mixar account's credits. Runs locally in a desktop thread; it cannot control a Mixar installation from a web-only or remote session.",
+    "longDescription": "Work with 3D scenes in the Mixar desktop app: inspect objects, build and edit geometry, apply materials, generate assets, rig and animate, render previews, and export for game engines or the web. Intended for artists, designers and game developers. Use Mixar Desktop 4.5.7 or later installed on the same computer, signed in with Connect MCP enabled, and an internet connection for backend tools. Scene edits affect the selected Mixar scene tab. Generation uses the existing Mixar account's credits. Runs locally in a desktop thread; it cannot control a Mixar installation from a web-only or remote session.",
     "developerName": "Adeveda Enterprises Private Limited",
     "category": "Productivity",
     "capabilities": [

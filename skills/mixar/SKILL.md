@@ -5,7 +5,7 @@ description: Create, inspect, edit, texture, rig, animate, render or export 3D c
 
 # Work in Mixar
 
-Mixar is a desktop 3D editor built on Blender 5.2. The packaged MCP connection
+Mixar is a desktop 3D editor built on Blender. The packaged MCP connection
 uses the user's installed app and signed-in account. Tools may be cached while
 the app is unavailable; a tool listing alone does not prove readiness.
 
