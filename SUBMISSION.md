@@ -40,7 +40,7 @@ are intentionally left for the publisher to choose in the portal.
 2. Complete developer/business verification and use an organization owner or
    a member with Apps Management Write. The portal's verified identity controls
    the displayed publisher; ensure it matches Adeveda/Mixar.
-3. For the preliminary eligibility review, send the 0.2.2 package commit, the [complete production tools/list response](docs/qa/2026-12-07/tools-list.json), the [release SHAs and ZIP hashes](docs/qa/0.2.2/release-smoke.json) and the [read-only replay](docs/qa/0.2.2/read-only.json). The installed macOS 4.5.7 app connected to backend 3.3.20. All 61 advertised reads passed in the isolated release-tag replay. [Verification](VERIFICATION.md)
+3. For the preliminary eligibility review, send the 0.2.3 package commit, the public Mixar Desktop 4.5.10 commit, the [complete tools/list response](docs/qa/0.2.3/tools-list.json), the [revisions and ZIP hashes](docs/qa/0.2.3/release-smoke.json), the [per-finding requests and responses](docs/qa/0.2.3/review-findings.json) and the [analytics checks](docs/qa/0.2.3/analytics.json). They were captured on the 4.5.10 release with backend 3.3.24 in an isolated QA sandbox. [Verification](VERIFICATION.md)
 4. The Codex runtime plus real Mixar QA workflow is now tested (see
    `VERIFICATION.md`). Still test clean installation in the ChatGPT desktop UI,
    setup in both a new and an existing conversation, and all eight review cases.

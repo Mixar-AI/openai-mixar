@@ -1,0 +1,4950 @@
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": {
+    "tools": [
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation_credits": 0,
+            "surface": "local_ui"
+          },
+          "mixar/domain": "ui"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "openWorldHint": false,
+          "readOnlyHint": false,
+          "title": "Manage the connection to Mixar"
+        },
+        "description": "Read UI readiness and current/bound scene. Explicitly select an instance or bind its current session after changing documents. Can release your input ownership.",
+        "inputSchema": {
+          "properties": {
+            "release": {
+              "type": "boolean"
+            },
+            "instance": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "session": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": [],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "mixar_ui_context",
+        "title": "Manage the connection to Mixar"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation_credits": 0,
+            "surface": "local_ui"
+          },
+          "mixar/domain": "ui"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Check an interface action's outcome"
+        },
+        "description": "Recover a local UI action's durable receipt without executing it again.",
+        "inputSchema": {
+          "properties": {
+            "call_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "call_id"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "mixar_ui_call_status",
+        "title": "Check an interface action's outcome"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation_credits": 0,
+            "surface": "local_ui"
+          },
+          "mixar/domain": "scenes"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "List scene tabs"
+        },
+        "description": "List the open Mixar scene tabs: name, session id, state and which one is shown. Free.",
+        "inputSchema": {
+          "properties": {},
+          "required": [],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "mixar_scenes",
+        "title": "List scene tabs"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation_credits": 0,
+            "surface": "local_ui"
+          },
+          "mixar/domain": "scenes"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "openWorldHint": false,
+          "readOnlyHint": false,
+          "title": "Open a new scene tab"
+        },
+        "description": "Create a new Mixar scene tab exactly like the app's + New scene (camera, light, the current tab's render/unit/colour settings), show it, and pin this connection to it so later scene and UI tools target it. Use this instead of bpy.data.scenes.new in a script. At the 32-tab limit it refuses with scene_limit; do not retry, switch to a listed tab. Free.",
+        "inputSchema": {
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 63,
+              "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+            }
+          },
+          "required": [],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "mixar_scene_new",
+        "title": "Open a new scene tab"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation_credits": 0,
+            "surface": "local_ui"
+          },
+          "mixar/domain": "scenes"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "openWorldHint": false,
+          "readOnlyHint": false,
+          "title": "Switch to a scene tab"
+        },
+        "description": "Pin this connection to an existing scene tab by its session id from mixar_scenes and show it in the app. Free.",
+        "inputSchema": {
+          "properties": {
+            "session": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "session"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "mixar_scene_switch",
+        "title": "Switch to a scene tab"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation_credits": 0,
+            "surface": "local_ui"
+          },
+          "mixar/domain": "scenes"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": false,
+          "title": "Close a scene tab"
+        },
+        "description": "Close a scene tab by its session id from mixar_scenes, like the Scenes drawer: its chat is archived to History, and if this connection was pinned to it, it is pinned to the tab now shown. Refused for the last tab and while an agent (Mixie or another AI app) works in it. If the tab holds objects beyond its starting camera and light it is refused unless contents is 'discard': ask the user first, unless everything in it is work you made in this conversation. Use it to free a slot when mixar_scene_new reports scene_limit. Free.",
+        "inputSchema": {
+          "properties": {
+            "session": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "contents": {
+              "enum": [
+                "refuse",
+                "discard"
+              ]
+            }
+          },
+          "required": [
+            "session"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "mixar_scene_close",
+        "title": "Close a scene tab"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation_credits": 0,
+            "surface": "local_ui"
+          },
+          "mixar/domain": "scenes"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "List recent projects"
+        },
+        "description": "List the user's recent Mixar project files (name, folder, last modified, which is open) and whether the open file has unsaved changes. Use when the user asks to continue earlier work. Free.",
+        "inputSchema": {
+          "properties": {},
+          "required": [],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "mixar_projects",
+        "title": "List recent projects"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation_credits": 0,
+            "surface": "local_ui"
+          },
+          "mixar/domain": "scenes"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": false,
+          "title": "Open a recent project"
+        },
+        "description": "Open a recent project by its id from mixar_projects, replacing the open file, and pin this connection to its shown scene tab so later tools target it. Refused while the open file is still working (an agent task, a render or running generation jobs). If the open file has unsaved changes it is refused unless unsaved is 'save' or 'discard': ask the user which first, never choose for them. Free.",
+        "inputSchema": {
+          "properties": {
+            "project": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{16}$"
+            },
+            "unsaved": {
+              "enum": [
+                "refuse",
+                "save",
+                "discard"
+              ],
+              "default": "refuse"
+            }
+          },
+          "required": [
+            "project"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "mixar_project_open",
+        "title": "Open a recent project"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "rules"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": false,
+          "readOnlyHint": false,
+          "title": "Add a saved rule"
+        },
+        "description": "Save a user-requested standing preference. Scope is global or project. List first;\n    update an existing same-subject rule instead of adding a conflicting duplicate.\n    One-off task instructions are not standing preferences.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "scope": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "text",
+            "scope"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "add_rule",
+        "title": "Add a saved rule"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "scene"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get an object's parent chain"
+        },
+        "description": "Return the parent chain from an object up to its top-level root.\n\n    Args:\n        object_name: Existing Blender object name.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "object_name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "object_name"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "ancestors",
+        "title": "Get an object's parent chain"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "assets"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true,
+          "readOnlyHint": false,
+          "title": "Add a library asset to the scene"
+        },
+        "description": "Append ONE library asset into the scene you are building in, already textured.\n\n    It lands under an Empty named `object_name`, uniform-scaled so its longest side is\n    `size_m` and base-centred at `position`. Keep its materials. `objects` in the\n    result is the anchor plus its members.\n\n    Args:\n        asset_name: Object or collection name in the .blend (from the search).\n        library_name: Library name (from the search).\n        blend_file: Library-relative .blend path (from the search).\n        object_name: Scene name for the anchor.\n        position: [x, y, z] of the base centre.\n        size_m: Longest dimension in metres.\n        asset_type: The search result's `type`, passed through.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "asset_name": {
+              "type": "string"
+            },
+            "library_name": {
+              "type": "string"
+            },
+            "blend_file": {
+              "type": "string"
+            },
+            "object_name": {
+              "type": "string"
+            },
+            "position": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "size_m": {
+              "type": "number"
+            },
+            "asset_type": {
+              "default": "",
+              "type": "string"
+            }
+          },
+          "required": [
+            "asset_name",
+            "library_name",
+            "blend_file",
+            "object_name",
+            "position",
+            "size_m"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "append_library_asset",
+        "title": "Add a library asset to the scene"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "moodboard"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": false,
+          "readOnlyHint": false,
+          "title": "Arrange Moodboard images in a grid"
+        },
+        "description": "Reposition free moodboard images into a non-overlapping grid without\n    scaling; inference-node media is never moved. Columns 0 auto-sizes. Sort by\n    current order, name or newest date. Pass comma-separated ``only_names`` to\n    leave other images untouched. Returns count, rows, columns and bounds.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "columns": {
+              "default": 0,
+              "type": "integer"
+            },
+            "padding": {
+              "default": 50.0,
+              "type": "number"
+            },
+            "sort_by": {
+              "default": "current",
+              "type": "string"
+            },
+            "only_names": {
+              "default": "",
+              "type": "string"
+            }
+          },
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "arrange_moodboard_grid",
+        "title": "Arrange Moodboard images in a grid"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "scene"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "List an object's children"
+        },
+        "description": "Return the direct children of ONE object in the Outliner hierarchy.\n\n    For surveying several objects, call `scene_hierarchy` once instead of\n    looping this per object.\n\n    Args:\n        object_name: Existing Blender object name.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "object_name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "object_name"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "children",
+        "title": "List an object's children"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "layered_material_price",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "materials"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true,
+          "readOnlyHint": false,
+          "title": "Create a layered PBR material"
+        },
+        "description": "Generate and apply a complete layered PBR material (a Mixar Paint material) to\nexisting meshes. The best tool for realistic, visually meaningful surfaces: it\nplans the material, generates a photoreal base PBR set, adds procedural detail\nlayers and masks where useful, and assigns one material only to the targeted\nslots. Slot order, other materials and polygon material indices are preserved.\nIt calls an AI provider and takes a while; check the result afterwards with\nget_paint_layer_stack and render_viewport. Remove leftover layers that hide it\nwith remove_paint_layer instead of generating again.\n\nTarget with object_names, material_slot_targets or material_names.\n\nArgs:\n    prompt: Required. Production material description with object context and\n        real-world scale, e.g. \"weathered oak planks on a 2 m dining table\".\n    object_names: Exact mesh or root/group names. A mesh with several material\n        slots needs material_slot_targets or material_names.\n    reference_image_url: Optional complete http(s) URL of a photo of the wanted\n        material; the PBR base is extracted from that image.\n    shared_material: True (default) builds one shared material for all targets;\n        false gives each object its own editable stack.\n    material_slot_targets: Explicit slots, e.g.\n        [{\"object_name\": \"Mesh\", \"slot_indices\": [0, 2]}]. Only those slots change.\n    material_names: Names of existing materials to replace: every slot using one\n        of them is targeted (within the object_names roots when given, else the\n        whole scene except imported library assets). Not combinable with\n        material_slot_targets.\n\nReturns the material name, layer names, per-object assignments, missing targets\nand errors.\nMixar credits: the layered material generation price.",
+        "inputSchema": {
+          "properties": {
+            "prompt": {
+              "default": "",
+              "type": "string"
+            },
+            "object_names": {
+              "default": [],
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "reference_image_url": {
+              "default": "",
+              "type": "string"
+            },
+            "shared_material": {
+              "default": true,
+              "type": "boolean"
+            },
+            "material_slot_targets": {
+              "default": [],
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "material_names": {
+              "default": [],
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "create_layered_material",
+        "title": "Create a layered PBR material"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "moodboard"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": false,
+          "readOnlyHint": false,
+          "title": "Crop a Moodboard image"
+        },
+        "description": "Crop part of a moodboard image (e.g. one panel of a character sheet) into a NEW moodboard\n    image at the source's full resolution. Edges are fractions 0-1 of width/height with the origin\n    top-left, as seen in inspect_moodboard_image; pad a little. Returns the new image name for\n    reference_image_names / image_name and shows the crop as an image block. Re-crop if a part is cut off.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "image_name": {
+              "type": "string"
+            },
+            "left": {
+              "type": "number"
+            },
+            "top": {
+              "type": "number"
+            },
+            "right": {
+              "type": "number"
+            },
+            "bottom": {
+              "type": "number"
+            },
+            "name": {
+              "default": "",
+              "type": "string"
+            }
+          },
+          "required": [
+            "image_name",
+            "left",
+            "top",
+            "right",
+            "bottom"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "crop_moodboard_image",
+        "title": "Crop a Moodboard image"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "scene"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "List an object's descendants"
+        },
+        "description": "Return all descendants in the full subtree under ONE object.\n\n    For surveying several objects, call `scene_hierarchy` once instead of\n    looping this per object.\n\n    Args:\n        object_name: Existing Blender object name.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "object_name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "object_name"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "descendants",
+        "title": "List an object's descendants"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "scene"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Describe an object"
+        },
+        "description": "Return one object's type, root, collection, parent, child count, and\n    direct children.\n\n    Args:\n        object_name: Existing Blender object name.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "object_name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "object_name"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "describe_object",
+        "title": "Describe an object"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "existing_job_queue_price",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true,
+          "readOnlyHint": false,
+          "title": "Split a character turnaround sheet"
+        },
+        "description": "Split a multi-angle character sheet into labelled moodboard crops before\n    3D conversion. Safe on a single subject: it returns ``is_turnaround=false``\n    without changes.\n\n    On success enqueue exactly ONE multi-view job using ``main_image_name``;\n    never convert panels separately. For image_to_3d add ``multi_view=true``;\n    a model_3d model whose capability allows multi-view (model_capabilities)\n    attaches them automatically. Returns panels, group id and view types; a\n    ``hero`` panel is an alternative main image, never sent as a view. Blocks\n    briefly (at most 180 s) so the crops are usable right away.\nMixar credits: free call; the queued job is billed at its generation price.",
+        "inputSchema": {
+          "properties": {
+            "image_name": {
+              "type": "string"
+            },
+            "timeout_seconds": {
+              "default": 90,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "image_name"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "detect_turnaround_views",
+        "title": "Split a character turnaround sheet"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "build",
+          "anthropic/alwaysLoad": true
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": false,
+          "readOnlyHint": false,
+          "title": "Run a Blender Python script"
+        },
+        "description": "Run bpy Python in the connected Mixar scene tab, one part or change per script;\n    verify visible changes with render_viewport. Print measurements; changes are detected.\n    Never persist evaluated data; delete only named objects you own. bpy.data is\n    scoped to this scene by default; another tab's datablocks are not available.\n    For large edits pass steps instead of code: prevalidated scripts under 250ms each,\n    fresh locals, reacquire objects by name. UI runs between steps; first error stops\n    the batch without rollback.\n\nRuntime: read bpy.app.version for the Blender release; bpy.app.version_string is Mixar. Render color: Principled BSDF Base Color; diffuse_color is viewport-only. Sandbox: no classes (use functions, dicts, collections.namedtuple); blocked modules: os, pathlib, sys, subprocess, socket, threading; the only importable modules are base64, bisect, bmesh, bpy, bpy_extras, collections, colorsys, copy, datetime, decimal, fractions, functools, hashlib, heapq, imbuf, itertools, json, math, mathutils, numpy, random, re, statistics, string, struct, tempfile, textwrap, time, urllib (plus submodules of mixar, numpy, mathutils, bmesh, bpy_extras); these builtins are not bound: super, input, eval, exec, compile, vars, locals; Object.to_mesh forbidden; BMesh.to_mesh(mesh) allowed; render only via render_viewport (inspection) or render_scene_image / render_scene_video (Moodboard); script under 32 KB.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "code": {
+              "default": "",
+              "type": "string"
+            },
+            "steps": {
+              "default": null,
+              "items": {
+                "type": "string"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            }
+          },
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "execute_bpy_script",
+        "title": "Run a Blender Python script"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "delivery"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": false,
+          "readOnlyHint": false,
+          "title": "Export an asset package"
+        },
+        "description": "Export a delivery PACKAGE from world-baked COPIES (+Y up, metres,\n    transforms and modifiers applied, no compression, FBX with tangents): the\n    mesh file, a textures/ folder, manifest.json, optional lower-resolution\n    tiers (e.g. [512]), a .blend source (True or a file name like \"hair.blend\")\n    and a README.md, in a folder named after the file at a NAMED destination.\n    The working scene is never changed. A rigged mesh stays skinned\n    (`verification.skinned_meshes`); a named empty stands for its meshes.\n    Returns file names, the verification of the written file (meshes, materials,\n    images, clips, bounds) and issues. Never ask for or print a path.\n\n    Args:\n        objects: Exact names of the deliverable objects (1-256); helpers, cameras\n            and references are left out by not naming them.\n        format: glb (textures embedded) | gltf | fbx (textures copied + embedded) |\n            usdz (Apple AR) | usd.\n        filename: The main file name (extension optional); defaults to the first object.\n        destination: mixar_exports (Documents/Mixar Exports, default) | downloads |\n            documents | desktop | project (beside the saved .blend).\n        join: Merge the copies into ONE mesh (\"a single object\").\n        texture_tiers: Extra copies with textures capped at N px each, e.g. [512].\n        include_source: True or a .blend file name: a source file with just\n            these objects and their materials.\n        readme: Text written as README.md (channel mappings, import steps).\n        animations: Omit for every clip of a skinned deliverable; [] for none; names\n            to export only those actions / NLA strips.\n        engine: godot (glb) | unreal (fbx) | uefn (fbx) — a game-engine package:\n            collision hulls from mixar_collision tags (convex by default, none\n            when skinned), mixar_* tags in manifest.json, engine_readiness, and\n            procedural or unbaked-paint materials baked to images (`baked_materials`).\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "objects": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "format": {
+              "default": "glb",
+              "enum": [
+                "glb",
+                "gltf",
+                "fbx",
+                "usdz",
+                "usd"
+              ],
+              "type": "string"
+            },
+            "filename": {
+              "default": null,
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "destination": {
+              "default": "mixar_exports",
+              "enum": [
+                "mixar_exports",
+                "downloads",
+                "documents",
+                "desktop",
+                "project"
+              ],
+              "type": "string"
+            },
+            "join": {
+              "default": false,
+              "type": "boolean"
+            },
+            "texture_tiers": {
+              "default": null,
+              "items": {
+                "maximum": 8192,
+                "minimum": 64,
+                "type": "integer"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "include_source": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "maxLength": 80,
+                  "type": "string"
+                }
+              ],
+              "default": false
+            },
+            "readme": {
+              "default": null,
+              "maxLength": 20000,
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "animations": {
+              "default": null,
+              "items": {
+                "type": "string"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "engine": {
+              "default": null,
+              "enum": [
+                "godot",
+                "unreal",
+                "uefn"
+              ],
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "objects"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "export_asset",
+        "title": "Export an asset package"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "delivery"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": false,
+          "readOnlyHint": false,
+          "title": "Export Moodboard images"
+        },
+        "description": "Save moodboard STILLS as image files in a NAMED folder; the board's own\n    images are never changed. Names are ``image_name`` values from\n    ``list_moodboard_images`` (videos are not exported here). Returns the file\n    names and the destination kind. Never ask for or print a path.\n\n    Args:\n        image_names: 1-50 moodboard image names, exactly as listed.\n        format: png (default, keeps transparency) | jpg | webp.\n        destination: downloads (default) | mixar_exports (Documents/Mixar Exports) |\n            documents | desktop | project (beside the saved .blend).\n        folder: Optional sub-folder created inside the destination.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "image_names": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "format": {
+              "default": "png",
+              "enum": [
+                "png",
+                "jpg",
+                "webp"
+              ],
+              "type": "string"
+            },
+            "destination": {
+              "default": "downloads",
+              "enum": [
+                "mixar_exports",
+                "downloads",
+                "documents",
+                "desktop",
+                "project"
+              ],
+              "type": "string"
+            },
+            "folder": {
+              "default": null,
+              "maxLength": 80,
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "image_names"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "export_moodboard_images",
+        "title": "Export Moodboard images"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "delivery"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": false,
+          "readOnlyHint": false,
+          "title": "Export the scene to a file"
+        },
+        "description": "Export the scene, the selection or named objects to a file, then read the file\nback and report its name, folder, counts, clip names, bounds and any issues.\nCall it once per deliverable, after the work is finished and verified. Readiness\nchecks (applied transforms, non-armature modifiers, packed images, baked Mixar\nPaint stacks) always run and are reported; judge verification_passed in the\nresult. Paths stay on the user's machine: report only the file name and folder.\n\nArgs:\n    format: fbx | glb | gltf | obj | usd | usdc | usdz | stl. Unreal/Unity -> fbx,\n        Godot/web -> glb, iOS/AR -> usdz, 3D printing -> stl. STEP, DAE, PLY and\n        .blend are unsupported.\n    target_scope: scene (every mesh) | selected (the user's selection) | named\n        (object_names). Rigged meshes bring their armature along.\n    object_names: Exact object names for target_scope=\"named\".\n    use_case: unreal | unity | godot | web | ar | print | other. Picks axes, scale,\n        leaf bones, animation baking and tangents; the applied preset is returned.\n        web with glb/gltf preserves parent groups and custom properties as\n        userData; scene exports also keep visible cameras and point/spot/sun lights.\n    readiness: skip (default: export as-is and report failed checks) | fix (apply\n        transforms and modifiers, pack images and bake paint stacks first; this\n        changes the working scene, so only when the user asked for it).\n    suggested_filename: File name without extension; use the user's name if given.\n    destination: downloads (default: the user's Downloads folder, never overwrites)\n        | library (the Mixar asset library's exports folder).\n    animations: Omit for every clip; [] for a static export; a list of action or\n        NLA strip names to export only those.\n    stl_scale: STL only. Blender units x stl_scale = STL units, which slicers read\n        as millimetres: 1 when 1 unit is 1 mm, 1000 for a real-size model in metres.\n        Never rescale the model instead.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "format": {
+              "type": "string"
+            },
+            "target_scope": {
+              "default": "scene",
+              "type": "string"
+            },
+            "object_names": {
+              "default": [],
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "use_case": {
+              "default": "other",
+              "type": "string"
+            },
+            "readiness": {
+              "default": "skip",
+              "type": "string",
+              "enum": [
+                "skip",
+                "fix"
+              ]
+            },
+            "suggested_filename": {
+              "default": "",
+              "type": "string"
+            },
+            "destination": {
+              "default": "downloads",
+              "type": "string",
+              "enum": [
+                "downloads",
+                "library"
+              ]
+            },
+            "animations": {
+              "default": null,
+              "items": {
+                "type": "string"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "stl_scale": {
+              "default": null,
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "format"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "export_scene",
+        "title": "Export the scene to a file"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Find animation presets for a rig"
+        },
+        "description": "Tripo preset clips that fit a Tripo-rigged character: reads its skeleton\n    from the scene and ranks the live catalog's presets for that skeleton\n    against ``query`` (e.g. \"wave\", \"happy jump\"); an empty query lists them\n    all. ``object_name`` is the armature or one of its skinned meshes. Pass the\n    returned values to tripo_retarget.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "object_name": {
+              "type": "string"
+            },
+            "query": {
+              "default": "",
+              "type": "string"
+            },
+            "limit": {
+              "default": 8,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "object_name"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "find_animation_presets",
+        "title": "Find animation presets for a rig"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Check all generation queues"
+        },
+        "description": "Status of all user generation queues: each job's state, detail, error and\n    imported 3D object names, plus per-feature counts and totals. Use with\n    ``get_generation_concurrency`` before a batch.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {},
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "get_all_queue_status",
+        "title": "Check all generation queues"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get brush texture generation options"
+        },
+        "description": "Read current availability, models, defaults and model-specific fields for queue_brush_gen. This lookup does not submit a job.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {},
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "get_brush_gen_params",
+        "title": "Get brush texture generation options"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get depth-guided imaging options"
+        },
+        "description": "Read current availability, models, defaults and model-specific fields for queue_depth_to_image. This lookup does not submit a job.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {},
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "get_depth_to_image_params",
+        "title": "Get depth-guided imaging options"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get generation queue limits"
+        },
+        "description": "Advisory queue limits for pacing a batch. Combine with current queue\n    status; the backend still enforces caps. Returns the all-type per-user cap,\n    per-type pending+running caps and system-wide type concurrency.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {},
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "get_generation_concurrency",
+        "title": "Get generation queue limits"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get Hunyuan part generation options"
+        },
+        "description": "Read current availability, models, defaults and model-specific fields for queue_hunyuan_part. This lookup does not submit a job.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {},
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "get_hunyuan_part_params",
+        "title": "Get Hunyuan part generation options"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get rapid Hunyuan modeling options"
+        },
+        "description": "Read current availability, models, defaults and model-specific fields for queue_hunyuan_rapid. This lookup does not submit a job.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {},
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "get_hunyuan_rapid_params",
+        "title": "Get rapid Hunyuan modeling options"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get Hunyuan UV unwrapping options"
+        },
+        "description": "Read current availability, models, defaults and model-specific fields for queue_hunyuan_uv. This lookup does not submit a job.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {},
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "get_hunyuan_uv_params",
+        "title": "Get Hunyuan UV unwrapping options"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get image generation options"
+        },
+        "description": "Read current availability, models, defaults and model-specific fields for queue_image_gen. This lookup does not submit a job.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {},
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "get_image_gen_params",
+        "title": "Get image generation options"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get Hunyuan Pro modeling options"
+        },
+        "description": "Read current availability, models, defaults and model-specific fields for queue_image_to_3d. This lookup does not submit a job.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {},
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "get_image_to_3d_params",
+        "title": "Get Hunyuan Pro modeling options"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get image upscaling options"
+        },
+        "description": "Read current availability, models, defaults and model-specific fields for queue_image_upscale. This lookup does not submit a job.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {},
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "get_image_upscale_params",
+        "title": "Get image upscaling options"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get paint mask generation options"
+        },
+        "description": "Read current availability, models, defaults and model-specific fields for queue_layer_mask. This lookup does not submit a job.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {},
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "get_layer_mask_params",
+        "title": "Get paint mask generation options"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get material generation options"
+        },
+        "description": "Read current availability, models, defaults and model-specific fields for queue_mat_gen. This lookup does not submit a job.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {},
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "get_mat_gen_params",
+        "title": "Get material generation options"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get image-based 3D modeling options"
+        },
+        "description": "Read current availability, models, defaults and model-specific fields for queue_model_3d. This lookup does not submit a job.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {},
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "get_model_3d_params",
+        "title": "Get image-based 3D modeling options"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "scene",
+          "anthropic/alwaysLoad": true
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get object details"
+        },
+        "description": "Fetch rich details for specific objects after choosing names from\n    scene_overview or hierarchy traversal.\n\n    Returns evaluated bounds, transforms, hierarchy, mesh stats, UV layers,\n    modifiers, constraints, materials, type-specific camera/light/armature/empty\n    data, and custom properties.\n\n    Args:\n        object_names: Exact Blender object names.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "object_names": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "object_names"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "get_object_details",
+        "title": "Get object details"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "history"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get an operation record"
+        },
+        "description": "Fetch one operation record, including saved script content when available.\n\n    Args:\n        seq: Operation sequence number from list_operations.\n        op_id: Stable operation id. Provide seq or op_id.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "seq": {
+              "default": null,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "op_id": {
+              "default": null,
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "get_operation",
+        "title": "Get an operation record"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "materials"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "List paint material channels"
+        },
+        "description": "List the PBR channels on an object's Mixar Paint material: index, name (e.g. Base\nColor, Roughness, Metallic), type (RGB or VALUE) and colorspace. Use the index as\nchannel_index for set_layer_channel_override.\n\nArgs:\n    object_name: Target object name. Empty uses the active object.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "object_name": {
+              "default": "",
+              "type": "string"
+            }
+          },
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "get_paint_channels",
+        "title": "List paint material channels"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "materials"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get the paint layer stack"
+        },
+        "description": "Get information about all layers in the Mixar Paint layer stack.\n**Call this first** before any other layer painting operation to discover\nlayer indices, names, types, visibility, blend modes, and mask counts.\n\nTo inspect or verify SEVERAL objects (e.g. after a shared-material build),\npass object_names — ONE call inspects them all and groups the report by\nmaterial, so objects sharing a material show their identical stack once.\nNever call this once per object of a shared-material group.\n\nIf no Mixar Paint material exists yet, create one with\ncreate_layered_material.\n\nArgs:\n    object_name: Target object name. Empty string uses the active object.\n        Ignored when object_names is provided.\n    object_names: Optional exact object names to inspect in ONE call.\n        Output groups objects by material: each entry carries\n        material_name, the objects covered by it, and that stack's\n        details reported once. Per-object failures land in \"errors\"\n        without failing the whole call.\n\nReturns:\n    Single object: layer count, active layer index, root channels, and\n    per-layer editable details: index, name, type, visibility, opacity,\n    linked blend mode, coordinate/projection settings, translation,\n    rotation, scale, uniform_scale_value, mapping node values, channels,\n    and masks.\n    Multiple objects: material_count plus materials — each entry has\n    material_name, objects, layer_count, active_layer_index, channels,\n    and layers (the same per-layer details, once per material) — and\n    per-object errors if any.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "object_name": {
+              "default": "",
+              "type": "string"
+            },
+            "object_names": {
+              "default": [],
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "get_paint_layer_stack",
+        "title": "Get the paint layer stack"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get mesh retopology options"
+        },
+        "description": "Read current availability, models, defaults and model-specific fields for queue_retopology. This lookup does not submit a job.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {},
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "get_retopology_params",
+        "title": "Get mesh retopology options"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get preset animation options"
+        },
+        "description": "Read current availability, models, defaults and model-specific fields for queue_tripo_retarget. This lookup does not submit a job.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {},
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "get_tripo_retarget_params",
+        "title": "Get preset animation options"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get character rigging options"
+        },
+        "description": "Read current availability, models, defaults and model-specific fields for queue_tripo_rig. This lookup does not submit a job.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {},
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "get_tripo_rig_params",
+        "title": "Get character rigging options"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get Tripo mesh segmentation options"
+        },
+        "description": "Read current availability, models, defaults and model-specific fields for queue_tripo_segment. This lookup does not submit a job.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {},
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "get_tripo_segment_params",
+        "title": "Get Tripo mesh segmentation options"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get part-separated 3D modeling options"
+        },
+        "description": "Read current availability, models, defaults and model-specific fields for queue_tripo_smart_segment. This lookup does not submit a job.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {},
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "get_tripo_smart_segment_params",
+        "title": "Get part-separated 3D modeling options"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get mesh texturing options"
+        },
+        "description": "Read current availability, models, defaults and model-specific fields for queue_tripo_texture. This lookup does not submit a job.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {},
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "get_tripo_texture_params",
+        "title": "Get mesh texturing options"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get Tripo UV unwrapping options"
+        },
+        "description": "Read current availability, models, defaults and model-specific fields for queue_tripo_uv. This lookup does not submit a job.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {},
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "get_tripo_uv_params",
+        "title": "Get Tripo UV unwrapping options"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get video generation options"
+        },
+        "description": "Read current availability, models, defaults and model-specific fields for queue_video_gen. This lookup does not submit a job.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {},
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "get_video_gen_params",
+        "title": "Get video generation options"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get video upscaling options"
+        },
+        "description": "Read current availability, models, defaults and model-specific fields for queue_video_upscale. This lookup does not submit a job.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {},
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "get_video_upscale_params",
+        "title": "Get video upscaling options"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get splat world generation options"
+        },
+        "description": "Read current availability, models, defaults and model-specific fields for queue_world_labs. This lookup does not submit a job.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {},
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "get_world_labs_params",
+        "title": "Get splat world generation options"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "assets"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true,
+          "readOnlyHint": false,
+          "title": "Import a terrain asset"
+        },
+        "description": "Import ONE library asset into the scene you are building in.\n\n    Call `list_terrain_assets` first for valid ids. The mesh is appended once\n    and linked as `name` at the world origin, unrotated and unscaled — move,\n    rotate and scale it yourself, or use it as the instance source of a\n    Geometry Nodes scatter. Importing\n    the same id again is cheap: the source mesh is cached in the hidden\n    `TerrainAssets` collection and every copy shares its datablock.\n\n    Args:\n        asset_id: Catalog id from `list_terrain_assets` (e.g. \"tree_conifer\").\n        name: Object name for the imported copy. Must not already exist.\n\n    Returns:\n        The created object, its dimensions in meters, vertex/face counts and the\n        scene it landed in — or an error when the id is not resolvable here.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "asset_id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "asset_id",
+            "name"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "import_terrain_asset",
+        "title": "Import a terrain asset"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "scene"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Inspect an assembly"
+        },
+        "description": "Inspect a grouped asset as one assembly.\n\n    Returns recursive aggregate world bounds, direct child summaries, descendant\n    count, and mesh descendant count. Use this for placement/scale reasoning on\n    grouped roots and imported assets.\n\n    Args:\n        name: Exact Blender object name, usually a root empty or assembly root.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "inspect_assembly",
+        "title": "Inspect an assembly"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "verify",
+          "anthropic/alwaysLoad": true
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Check contact and clearance"
+        },
+        "description": "Measure evaluated surfaces (1-16 pairs, changes nothing): rests_on for a\n    part placed on a surface (FAILS when sunk into the support past tolerance_m,\n    reported as penetration_m), contact for a fused joint (overlap allowed),\n    surface for seams/trim, clearance for collisions. Repair a failure and\n    recheck; an unavailable check is a gap to disclose, not a pass. One sampled\n    pass does not verify the whole build.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "checks": {
+              "items": {
+                "$ref": "#/$defs/GeometryCheck"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "checks"
+          ],
+          "type": "object",
+          "$defs": {
+            "GeometryCheck": {
+              "properties": {
+                "source": {
+                  "description": "Exact part name, not an assembly root.",
+                  "maxLength": 120,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "target": {
+                  "description": "Exact supporting or neighbouring part.",
+                  "maxLength": 120,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "relationship": {
+                  "enum": [
+                    "rests_on",
+                    "contact",
+                    "surface",
+                    "clearance"
+                  ],
+                  "type": "string"
+                },
+                "tolerance_m": {
+                  "default": 0.005,
+                  "maximum": 0.05,
+                  "minimum": 0.0001,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "source",
+                "target",
+                "relationship"
+              ],
+              "type": "object"
+            }
+          },
+          "additionalProperties": false
+        },
+        "name": "inspect_geometry",
+        "title": "Check contact and clearance"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "verify"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": false,
+          "openWorldHint": false,
+          "readOnlyHint": false,
+          "title": "Show a mesh's UV seams"
+        },
+        "description": "Capture one mesh's marked seams in red on its isolated base mesh — visual\n    evidence, not a verdict, and changes nothing. 1-4 world-axis views (front=-Y,\n    right=+X, back=+Y, left=-X, top, bottom; opposite views reveal occluded seams).\n    A close-up needs both `focus_point=[x,y,z]` and a positive `focus_radius`.\n    Modifiers and every other object are excluded from the capture.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "object_name": {
+              "type": "string"
+            },
+            "views": {
+              "default": null,
+              "items": {
+                "type": "string"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "focus_point": {
+              "default": null,
+              "items": {
+                "type": "number"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "focus_radius": {
+              "default": null,
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "object_name"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "inspect_mesh_seams",
+        "title": "Show a mesh's UV seams"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "moodboard"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": false,
+          "openWorldHint": false,
+          "readOnlyHint": false,
+          "title": "View a Moodboard image"
+        },
+        "description": "Open a moodboard image for direct judgment before prompting or reporting\n    (videos: view_moodboard_video). Find its stable Blender image name with\n    ``list_moodboard_images``. Returns an image ref followed by the pixels, or an\n    error with available names.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "image_name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "image_name"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "inspect_moodboard_image",
+        "title": "View a Moodboard image"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "verify"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Check spatial constraints"
+        },
+        "description": "Measure support, mounting or clearance between existing objects (1-16\nconstraints); changes nothing. Use it after placing parts that must rest on,\nhang from or stay clear of others. supported_by: a contact patch on the source\n(a vertex group) rests on one target; mounted_on: the patch is fixed to a target\nsurface along source_normal; clearance_from: whole bodies keep distance_m apart.\nA failed check means repair and measure again; an unavailable check is a gap to\nreport, not a pass.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "constraints": {
+              "items": {
+                "description": "Metres. supported_by/mounted_on: source.vertex_group naming the contact patch, one target, direction (default [0,0,-1]), gap_m 0, tolerance_m .005, search_m .5 (above gap_m+tolerance_m), max_angle_deg 15; supported_by adds orientation upright|free, mounted_on requires source_normal (source patch local outward normal). clearance_from: whole bodies, distance_m .01, no vertex_group.",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "relationship": {
+                    "enum": [
+                      "supported_by",
+                      "mounted_on",
+                      "clearance_from"
+                    ],
+                    "type": "string"
+                  },
+                  "source": {
+                    "description": "The object (object_name), optionally one vertex_group contact patch.",
+                    "properties": {
+                      "object_name": {
+                        "type": "string"
+                      },
+                      "vertex_group": {
+                        "type": "string"
+                      },
+                      "include_children": {
+                        "type": "boolean"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "target": {
+                    "description": "The object (object_name), optionally one vertex_group contact patch.",
+                    "properties": {
+                      "object_name": {
+                        "type": "string"
+                      },
+                      "vertex_group": {
+                        "type": "string"
+                      },
+                      "include_children": {
+                        "type": "boolean"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "direction": {
+                    "description": "support/mount only.",
+                    "items": {
+                      "type": "number"
+                    },
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array"
+                  },
+                  "gap_m": {
+                    "description": "support/mount only.",
+                    "type": "number"
+                  },
+                  "tolerance_m": {
+                    "description": "support/mount only.",
+                    "type": "number"
+                  },
+                  "search_m": {
+                    "description": "support/mount only.",
+                    "type": "number"
+                  },
+                  "max_angle_deg": {
+                    "description": "support/mount only.",
+                    "type": "number"
+                  },
+                  "orientation": {
+                    "description": "supported_by only.",
+                    "enum": [
+                      "upright",
+                      "free"
+                    ],
+                    "type": "string"
+                  },
+                  "source_normal": {
+                    "description": "mounted_on; required: the mounted face's outward normal.",
+                    "items": {
+                      "type": "number"
+                    },
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array"
+                  },
+                  "distance_m": {
+                    "description": "clearance_from only.",
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "id",
+                  "relationship",
+                  "source",
+                  "target"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "constraints"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "inspect_spatial_constraints",
+        "title": "Check spatial constraints"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "verify"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": false,
+          "openWorldHint": false,
+          "readOnlyHint": false,
+          "title": "Show a mesh's UV layout"
+        },
+        "description": "See a mesh's actual UV layout with labelled islands and face IDs. Read-only,\n    base mesh; defaults to the active UV map. Optional face_indices (up to 32)\n    highlights problem faces and adds a close-up. Reports world-space density,\n    directional stretch, collapsed triangles and suspect face IDs/3D centers.\n    Not an overlap test or artistic verdict. Does not unwrap, pack or change selection.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "object_name": {
+              "type": "string"
+            },
+            "uv_map": {
+              "default": null,
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "face_indices": {
+              "default": null,
+              "items": {
+                "type": "integer"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "object_name"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "inspect_uv_map",
+        "title": "Show a mesh's UV layout"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "assets"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": true,
+          "readOnlyHint": true,
+          "title": "List library assets"
+        },
+        "description": "List the user's trained library assets by library: {no_library, total, truncated,\n    libraries: [{library, count, assets: [{name, type}]}]}. Untrained assets are absent.\n    For planning a scene around what they own. Names are file labels, not content:\n    never conclude an object is missing by reading them - search_asset_library ranks\n    by what the assets look like.\n\n    Args:\n        library: Keep one library by name; \"\" lists all.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "library": {
+              "default": "",
+              "type": "string"
+            }
+          },
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "list_library_assets",
+        "title": "List library assets"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "moodboard"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "List Moodboard media"
+        },
+        "description": "List moodboard media newest first and find stable ``image_name`` values\n    for generation/reference parameters. Filters: name glob, prompt substring,\n    or items after ``since_image_name``. If ``since_resolved=false``, that name\n    was absent and the result is unfiltered.\n\n    Entries include dimensions, prompt, media type and turnaround metadata.\n    Never pass VIDEO media to still-image generation. For a turnaround group,\n    enqueue its main image once with image_to_3d ``multi_view=true``; converting\n    panels separately creates multiple models.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "name_glob": {
+              "default": "*",
+              "type": "string"
+            },
+            "prompt_contains": {
+              "default": "",
+              "type": "string"
+            },
+            "since_image_name": {
+              "default": "",
+              "type": "string"
+            },
+            "limit": {
+              "default": 50,
+              "type": "integer"
+            }
+          },
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "list_moodboard_images",
+        "title": "List Moodboard media"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "history"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "List recent operations"
+        },
+        "description": "List recent recorded operations for the current scene.\n\n    By default returns only mutating operations. Set include_queries=True to include\n    read-only context calls. Filter by source, category, or since_seq when needed.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "limit": {
+              "default": 50,
+              "type": "integer"
+            },
+            "include_queries": {
+              "default": false,
+              "type": "boolean"
+            },
+            "source": {
+              "default": null,
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "category": {
+              "default": null,
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "since_seq": {
+              "default": null,
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "list_operations",
+        "title": "List recent operations"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "rules"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "List saved rules"
+        },
+        "description": "Read saved global/project rules, including disabled rules and stable IDs. Read before editing.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {},
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "list_rules",
+        "title": "List saved rules"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "scene"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "List scene meshes"
+        },
+        "description": "Find stable object names for mesh jobs such as retopology, rigging,\n    segmentation, texturing, part decomposition and UV. Returns name, dimensions,\n    face count, selection/active state and ``looks_default``; real meshes sort\n    before default primitives. ``name_glob`` is a substring (``*`` means all).\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "name_glob": {
+              "default": "*",
+              "type": "string"
+            },
+            "limit": {
+              "default": 50,
+              "type": "integer"
+            }
+          },
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "list_scene_meshes",
+        "title": "List scene meshes"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "assets"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": true,
+          "readOnlyHint": true,
+          "title": "List terrain assets"
+        },
+        "description": "List the ready-made vegetation / rock assets this deployment can import.\n\n    These are real scanned plant and rock meshes — always prefer one over\n    modelling a tree or a tuft of grass by hand. Returns the asset ids the\n    library can actually serve right now, grouped by kind (conifer / deciduous /\n    other) and by biome, plus the folder they come from. When a filter matches\n    nothing, the note says so and available_assets lists the whole library; only\n    a note saying the library is empty means none are configured here (then model\n    it yourself or use the generation queue).\n\n    Args:\n        biome: Keep only one grouping's ids, e.g. \"forest\", \"grassland\",\n            \"meadow\", \"alpine\", \"desert\", \"beach\", \"wetland\", \"riparian\".\n        query: Words matched against asset ids; any word matches, e.g. \"tree\n            rock\", \"pine\", \"stones\". Omit it to see every asset.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "biome": {
+              "default": "",
+              "type": "string"
+            },
+            "query": {
+              "default": "",
+              "type": "string"
+            }
+          },
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "list_terrain_assets",
+        "title": "List terrain assets"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "build"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Measure collection groups"
+        },
+        "description": "Measure collections as rigid groups: each collection's root-object count and\nworld axis-aligned bounding box in metres. Pass collection_names; omitted, it\nmeasures every Mixie_* collection (the groups Mixar's in-app agent builds).\n\nArgs:\n    collection_names: Collection names to measure (up to 64).\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "collection_names": {
+              "default": null,
+              "items": {
+                "type": "string"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            }
+          },
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "measure_groups",
+        "title": "Measure collection groups"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "account"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Check a previous call's outcome"
+        },
+        "description": "Recover a prior MCP mutation receipt by call_id, without executing or charging again.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "call_id": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "required": [
+            "call_id"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "mixar_call_status",
+        "title": "Check a previous call's outcome"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "account"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Check credit balance"
+        },
+        "description": "Read your available Mixar credits and MCP charging policy.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {},
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "mixar_credit_balance",
+        "title": "Check credit balance"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "docs",
+          "anthropic/alwaysLoad": true
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Read the Mixar guide"
+        },
+        "description": "The Mixar playbook: what Mixar is and how to build, generate, texture, light, render and export with these tools, including when to use AI generation instead of scripting. Call it without a topic first, and with a topic (build, generate, characters, environments, materials, delivery, limits, recovery) before planning that kind of work.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "topic": {
+              "enum": [
+                "overview",
+                "build",
+                "generate",
+                "characters",
+                "environments",
+                "materials",
+                "delivery",
+                "limits",
+                "recovery"
+              ]
+            }
+          },
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "mixar_guide",
+        "title": "Read the Mixar guide"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "account"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Check the Mixar connection"
+        },
+        "description": "Check the connected Mixar desktop and selected scene routing.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {},
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "mixar_status",
+        "title": "Check the Mixar connection"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "account",
+          "anthropic/alwaysLoad": true
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Browse the tool catalog"
+        },
+        "description": "Index of Mixar tools by domain (name, one-line summary, cost), filtered by domain and/or a name/description query.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "query": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "domain": {
+              "enum": [
+                "account",
+                "scene",
+                "build",
+                "verify",
+                "history",
+                "materials",
+                "generation",
+                "moodboard",
+                "assets",
+                "delivery",
+                "rules",
+                "docs",
+                "ui",
+                "scenes"
+              ]
+            }
+          },
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "mixar_tool_catalog",
+        "title": "Browse the tool catalog"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "account"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get a tool's credit price"
+        },
+        "description": "Read the exact currently configured Mixar credit price for a tool before calling it. Queued generation cost depends on its live model and parameters.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "tool": {
+              "type": "string",
+              "maxLength": 100
+            }
+          },
+          "required": [
+            "tool"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "mixar_tool_quote",
+        "title": "Get a tool's credit price"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "build"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": false,
+          "readOnlyHint": false,
+          "title": "Move collection groups"
+        },
+        "description": "Move WHOLE groups rigidly (every root of the collection gets the same\n    transform) and return their re-measured boxes. One call can move every\n    group that needs moving.\n\n    Args:\n        moves: List of ``{\"collection\": \"<collection name>\", ...}`` with any of:\n            ``center`` [x, y] — absolute target for the group's footprint centre;\n            ``delta`` [dx, dy] — relative shift (applied after ``center``);\n            ``rotate_deg`` — yaw ADDED about the group's own footprint centre;\n            ``bottom_z`` — absolute z for the group's lowest point;\n            ``rest_on`` — collection whose measured top becomes the group's bottom\n            (only use an identified support slab, never a whole room whose top\n            may be its ceiling). Metres and degrees; +X right, +Y away from\n            the viewer, a group's front faces −Y at yaw 0.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "moves": {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "moves"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "move_groups",
+        "title": "Move collection groups"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "history"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Summarize operation history"
+        },
+        "description": "Summarize recorded agent and manual user operations for the current scene.\n\n    Returns counts by source/kind/category, first/last timestamps, and recent labels.\n    Call this before drilling into detailed operation records.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {},
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "operation_history_summary",
+        "title": "Summarize operation history"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "history"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "List an object's operations"
+        },
+        "description": "List operations that created, modified, deleted, or affected an object.\n\n    Args:\n        object_name: Exact Blender object name.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "object_name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "object_name"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "operations_for_object",
+        "title": "List an object's operations"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "build"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": false,
+          "readOnlyHint": false,
+          "title": "Place a camera"
+        },
+        "description": "Create, position and AIM a camera, and (by default) make it the render camera.\n\n    Use this to control exactly what `render_viewport` sees — drop a camera wherever\n    you need and point it. Aim it by `look_at` (a world point to face) rather than\n    guessing Euler angles: e.g. put the camera INSIDE a room and look_at the\n    furniture so the splat walls don't hide it. A camera of the same `name` is reused\n    (re-posed) on repeat calls, so you can iterate without piling up duplicates.\n\n    After placing it (with set_active=True), call `render_viewport(frame_camera=False)`\n    to shoot from EXACTLY this camera as posed (frame_camera=True would auto-reframe\n    and override your placement).\n\n    Args:\n        name: camera object name (reused if it already exists).\n        location: [x, y, z] world position. Omit to keep the current position.\n        look_at: [x, y, z] world point the camera should face (preferred aiming).\n            Takes priority over `rotation`.\n        rotation: [rx, ry, rz] Euler degrees — used only if `look_at` is omitted.\n        lens_mm: focal length in mm (default 35; wider = more of the room in view).\n            Pass <= 0 to keep the current lens.\n        set_active: make this the scene's render camera (default True).\n\n    Returns:\n        {\"success\", \"name\", \"location\", \"rotation_deg\", \"lens_mm\", \"active\"}.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "name": {
+              "default": "AgentCam",
+              "type": "string"
+            },
+            "location": {
+              "default": null,
+              "items": {
+                "type": "number"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "look_at": {
+              "default": null,
+              "items": {
+                "type": "number"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "rotation": {
+              "default": null,
+              "items": {
+                "type": "number"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "lens_mm": {
+              "default": 35.0,
+              "type": "number"
+            },
+            "set_active": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "place_camera",
+        "title": "Place a camera"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Check a generation queue"
+        },
+        "description": "Read one job type's whole desktop generation queue once: statuses, errors,\ncounts and the names of imported 3D objects. It includes jobs the user started\nin the app, not only yours. Use it after the operation-specific queue tool once the job has had\ntime to run; get_all_queue_status covers every job type in one call.\n\nArgs:\n    job_type: The job type passed to the operation-specific queue tool.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "job_type": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "job_type"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "poll_generation",
+        "title": "Check a generation queue"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "existing_job_queue_price",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true,
+          "readOnlyHint": false,
+          "title": "Queue brush texture generation"
+        },
+        "description": "Generate a brush texture using Mixar’s generation queue. Check get_brush_gen_params for availability and allowed model values. Submits one job and returns before completion.\nMixar credits: free call; the queued job is billed at its generation price.",
+        "inputSchema": {
+          "properties": {
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "model": {
+              "type": "string"
+            },
+            "reference_image_name": {
+              "type": "string"
+            },
+            "apply_to_brush": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "prompt"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "queue_brush_gen",
+        "title": "Queue brush texture generation"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "existing_job_queue_price",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true,
+          "readOnlyHint": false,
+          "title": "Queue depth-guided imaging"
+        },
+        "description": "Generate an image from viewport depth using Mixar’s generation queue. Check get_depth_to_image_params for availability and allowed model values. Submits one job and returns before completion.\nMixar credits: free call; the queued job is billed at its generation price.",
+        "inputSchema": {
+          "properties": {
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "prompt"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "queue_depth_to_image",
+        "title": "Queue depth-guided imaging"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "existing_job_queue_price",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true,
+          "readOnlyHint": false,
+          "title": "Queue Hunyuan part generation"
+        },
+        "description": "Generate Hunyuan mesh parts using Mixar’s generation queue. Check get_hunyuan_part_params for availability and allowed model values. Submits one job and returns before completion.\nMixar credits: free call; the queued job is billed at its generation price.",
+        "inputSchema": {
+          "properties": {
+            "object_name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "export_format": {
+              "type": "string",
+              "enum": [
+                "GLB",
+                "OBJ",
+                "FBX"
+              ]
+            }
+          },
+          "required": [
+            "object_name"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "queue_hunyuan_part",
+        "title": "Queue Hunyuan part generation"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "existing_job_queue_price",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true,
+          "readOnlyHint": false,
+          "title": "Queue rapid Hunyuan modeling"
+        },
+        "description": "Build a rapid Hunyuan model using Mixar’s generation queue. Check get_hunyuan_rapid_params for availability and allowed model values. Submits one job and returns before completion.\nMixar credits: free call; the queued job is billed at its generation price.",
+        "inputSchema": {
+          "properties": {
+            "prompt": {
+              "type": "string"
+            },
+            "image_name": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "placement": {
+              "type": "object",
+              "properties": {
+                "location": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "normal": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "size": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "rotation_z": {
+                  "type": "number"
+                },
+                "on": {
+                  "type": "string"
+                },
+                "mark": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "location"
+              ],
+              "additionalProperties": false
+            },
+            "enable_pbr": {
+              "type": "boolean"
+            },
+            "enable_geometry": {
+              "type": "boolean"
+            },
+            "result_format": {
+              "type": "string",
+              "enum": [
+                "glb",
+                "usdz"
+              ]
+            }
+          },
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "queue_hunyuan_rapid",
+        "title": "Queue rapid Hunyuan modeling"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "existing_job_queue_price",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true,
+          "readOnlyHint": false,
+          "title": "Queue Hunyuan UV unwrapping"
+        },
+        "description": "Unwrap a mesh with Hunyuan using Mixar’s generation queue. Check get_hunyuan_uv_params for availability and allowed model values. Submits one job and returns before completion.\nMixar credits: free call; the queued job is billed at its generation price.",
+        "inputSchema": {
+          "properties": {
+            "object_name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "export_format": {
+              "type": "string",
+              "enum": [
+                "GLB",
+                "OBJ",
+                "FBX"
+              ]
+            }
+          },
+          "required": [
+            "object_name"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "queue_hunyuan_uv",
+        "title": "Queue Hunyuan UV unwrapping"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "existing_job_queue_price",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true,
+          "readOnlyHint": false,
+          "title": "Queue image generation"
+        },
+        "description": "Generate or edit a Moodboard image using Mixar’s generation queue. Check get_image_gen_params for availability and allowed model values. Submits one job and returns before completion.\nMixar credits: free call; the queued job is billed at its generation price.",
+        "inputSchema": {
+          "properties": {
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "model": {
+              "type": "string"
+            },
+            "style": {
+              "type": "string"
+            },
+            "aspect_ratio": {
+              "type": "string",
+              "enum": [
+                "1:1",
+                "2:3",
+                "3:2",
+                "3:4",
+                "4:3",
+                "4:5",
+                "5:4",
+                "9:16",
+                "16:9",
+                "21:9"
+              ]
+            },
+            "resolution": {
+              "type": "string",
+              "enum": [
+                "1K",
+                "2K",
+                "4K"
+              ]
+            },
+            "number_of_images": {
+              "type": "integer",
+              "enum": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "negative_prompt": {
+              "type": "string"
+            },
+            "reference_image_names": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "model_options": {
+              "type": "object",
+              "description": "Extra fields declared by the selected model, such as quality or background.",
+              "propertyNames": {
+                "not": {
+                  "enum": [
+                    "prompt",
+                    "model",
+                    "style",
+                    "aspect_ratio",
+                    "resolution",
+                    "number_of_images",
+                    "negative_prompt",
+                    "reference_image_names",
+                    "name",
+                    "model_options",
+                    "job_type",
+                    "params",
+                    "user_requested"
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "prompt"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "queue_image_gen",
+        "title": "Queue image generation"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "existing_job_queue_price",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true,
+          "readOnlyHint": false,
+          "title": "Queue Hunyuan Pro modeling"
+        },
+        "description": "Build a Hunyuan Pro model using Mixar’s generation queue. Check get_image_to_3d_params for availability and allowed model values. Submits one job and returns before completion.\nMixar credits: free call; the queued job is billed at its generation price.",
+        "inputSchema": {
+          "properties": {
+            "image_name": {
+              "type": "string"
+            },
+            "prompt": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "placement": {
+              "type": "object",
+              "properties": {
+                "location": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "normal": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "size": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "rotation_z": {
+                  "type": "number"
+                },
+                "on": {
+                  "type": "string"
+                },
+                "mark": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "location"
+              ],
+              "additionalProperties": false
+            },
+            "model_version": {
+              "type": "string"
+            },
+            "enable_pbr": {
+              "type": "boolean"
+            },
+            "face_count": {
+              "type": "integer"
+            },
+            "polygon_type": {
+              "type": "string",
+              "enum": [
+                "",
+                "triangle",
+                "quadrilateral"
+              ]
+            },
+            "multi_view": {
+              "type": "boolean"
+            }
+          },
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "queue_image_to_3d",
+        "title": "Queue Hunyuan Pro modeling"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "existing_job_queue_price",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true,
+          "readOnlyHint": false,
+          "title": "Queue image upscaling"
+        },
+        "description": "Upscale a Moodboard image using Mixar’s generation queue. Check get_image_upscale_params for availability and allowed model values. Submits one job and returns before completion.\nMixar credits: free call; the queued job is billed at its generation price.",
+        "inputSchema": {
+          "properties": {
+            "image_name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "model": {
+              "type": "string"
+            },
+            "upscale_factor": {
+              "type": [
+                "number",
+                "string"
+              ]
+            },
+            "face_enhancement": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "image_name"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "queue_image_upscale",
+        "title": "Queue image upscaling"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "existing_job_queue_price",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true,
+          "readOnlyHint": false,
+          "title": "Queue paint mask generation"
+        },
+        "description": "Generate a mask for a paint layer using Mixar’s generation queue. Check get_layer_mask_params for availability and allowed model values. Submits one job and returns before completion.\nMixar credits: free call; the queued job is billed at its generation price.",
+        "inputSchema": {
+          "properties": {
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "object_name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "layer_index": {
+              "type": "integer"
+            },
+            "location": {
+              "type": "string",
+              "enum": [
+                "ANY",
+                "CAVITY",
+                "AO",
+                "DUST",
+                "POINTINESS"
+              ]
+            },
+            "model": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "prompt",
+            "object_name"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "queue_layer_mask",
+        "title": "Queue paint mask generation"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "existing_job_queue_price",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true,
+          "readOnlyHint": false,
+          "title": "Queue material generation"
+        },
+        "description": "Generate a procedural material using Mixar’s generation queue. Check get_mat_gen_params for availability and allowed model values. Submits one job and returns before completion.\nMixar credits: free call; the queued job is billed at its generation price.",
+        "inputSchema": {
+          "properties": {
+            "query": {
+              "type": "string",
+              "minLength": 1
+            },
+            "model": {
+              "type": "string"
+            },
+            "object_names": {
+              "type": "string"
+            },
+            "layer_name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "queue_mat_gen",
+        "title": "Queue material generation"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "existing_job_queue_price",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true,
+          "readOnlyHint": false,
+          "title": "Queue image-based 3D modeling"
+        },
+        "description": "Build a 3D model from a Moodboard image using Mixar’s generation queue. Check get_model_3d_params for availability and allowed model values. Submits one job and returns before completion.\nMixar credits: free call; the queued job is billed at its generation price.",
+        "inputSchema": {
+          "properties": {
+            "image_name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "model": {
+              "type": "string"
+            },
+            "prompt": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "placement": {
+              "type": "object",
+              "properties": {
+                "location": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "normal": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "size": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "rotation_z": {
+                  "type": "number"
+                },
+                "on": {
+                  "type": "string"
+                },
+                "mark": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "location"
+              ],
+              "additionalProperties": false
+            },
+            "texture_size": {
+              "type": "integer"
+            },
+            "mesh_simplify": {
+              "type": "number"
+            },
+            "quality": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "texture": {
+              "type": "boolean"
+            },
+            "face_limit": {
+              "type": "integer"
+            },
+            "model_seed": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "image_name"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "queue_model_3d",
+        "title": "Queue image-based 3D modeling"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "existing_job_queue_price",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true,
+          "readOnlyHint": false,
+          "title": "Queue mesh retopology"
+        },
+        "description": "Retopologize a mesh using Mixar’s generation queue. Check get_retopology_params for availability and allowed model values. Submits one job and returns before completion.\nMixar credits: free call; the queued job is billed at its generation price.",
+        "inputSchema": {
+          "properties": {
+            "object_name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "model": {
+              "type": "string"
+            },
+            "polygon_type": {
+              "type": "string"
+            },
+            "face_level": {
+              "type": "integer"
+            },
+            "post_process": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "object_name"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "queue_retopology",
+        "title": "Queue mesh retopology"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "existing_job_queue_price",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true,
+          "readOnlyHint": false,
+          "title": "Queue preset animation"
+        },
+        "description": "Apply animation presets to a rig using Mixar’s generation queue. Check get_tripo_retarget_params for availability and allowed model values. Submits one job and returns before completion.\nMixar credits: free call; the queued job is billed at its generation price.",
+        "inputSchema": {
+          "properties": {
+            "object_name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "animations": {
+              "type": "string",
+              "minLength": 1
+            },
+            "animate_in_place": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "object_name",
+            "animations"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "queue_tripo_retarget",
+        "title": "Queue preset animation"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "existing_job_queue_price",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true,
+          "readOnlyHint": false,
+          "title": "Queue character rigging"
+        },
+        "description": "Rig a character mesh using Mixar’s generation queue. Check get_tripo_rig_params for availability and allowed model values. Submits one job and returns before completion.\nMixar credits: free call; the queued job is billed at its generation price.",
+        "inputSchema": {
+          "properties": {
+            "object_name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "model": {
+              "type": "string"
+            },
+            "rig_type": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "biped",
+                "quadruped",
+                "hexapod",
+                "octopod",
+                "avian",
+                "serpentine",
+                "aquatic"
+              ]
+            },
+            "spec": {
+              "type": "string",
+              "enum": [
+                "tripo",
+                "mixamo",
+                "actorcore",
+                "unity",
+                "unreal",
+                "vrm"
+              ]
+            },
+            "height_meters": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "object_name"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "queue_tripo_rig",
+        "title": "Queue character rigging"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "existing_job_queue_price",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true,
+          "readOnlyHint": false,
+          "title": "Queue Tripo mesh segmentation"
+        },
+        "description": "Segment a mesh into separate parts using Mixar’s generation queue. Check get_tripo_segment_params for availability and allowed model values. Submits one job and returns before completion.\nMixar credits: free call; the queued job is billed at its generation price.",
+        "inputSchema": {
+          "properties": {
+            "object_name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "model": {
+              "type": "string"
+            },
+            "segmentation_granularity": {
+              "type": "string",
+              "enum": [
+                "simple",
+                "balanced",
+                "detailed"
+              ]
+            },
+            "split_by_connectivity": {
+              "type": "boolean"
+            },
+            "ref_image_name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "object_name"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "queue_tripo_segment",
+        "title": "Queue Tripo mesh segmentation"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "existing_job_queue_price",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true,
+          "readOnlyHint": false,
+          "title": "Queue part-separated 3D modeling"
+        },
+        "description": "Build a part-separated 3D model from an image using Mixar’s generation queue. Check get_tripo_smart_segment_params for availability and allowed model values. Submits one job and returns before completion.\nMixar credits: free call; the queued job is billed at its generation price.",
+        "inputSchema": {
+          "properties": {
+            "image_name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "granularity": {
+              "type": "string",
+              "enum": [
+                "coarse",
+                "medium",
+                "fine"
+              ]
+            },
+            "hint": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "image_name"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "queue_tripo_smart_segment",
+        "title": "Queue part-separated 3D modeling"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "existing_job_queue_price",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true,
+          "readOnlyHint": false,
+          "title": "Queue mesh texturing"
+        },
+        "description": "Texture an existing mesh using Mixar’s generation queue. Check get_tripo_texture_params for availability and allowed model values. Submits one job and returns before completion.\nMixar credits: free call; the queued job is billed at its generation price.",
+        "inputSchema": {
+          "properties": {
+            "object_name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "prompt": {
+              "type": "string"
+            },
+            "reference_image_name": {
+              "type": "string"
+            },
+            "model": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "object_name"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "queue_tripo_texture",
+        "title": "Queue mesh texturing"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "existing_job_queue_price",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true,
+          "readOnlyHint": false,
+          "title": "Queue Tripo UV unwrapping"
+        },
+        "description": "Unwrap a mesh with Tripo Smart UV using Mixar’s generation queue. Check get_tripo_uv_params for availability and allowed model values. Submits one job and returns before completion.\nMixar credits: free call; the queued job is billed at its generation price.",
+        "inputSchema": {
+          "properties": {
+            "object_name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bake": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "object_name"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "queue_tripo_uv",
+        "title": "Queue Tripo UV unwrapping"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "existing_job_queue_price",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true,
+          "readOnlyHint": false,
+          "title": "Queue video generation"
+        },
+        "description": "Generate a Moodboard video using Mixar’s generation queue. Check get_video_gen_params for availability and allowed model values. Submits one job and returns before completion.\nMixar credits: free call; the queued job is billed at its generation price.",
+        "inputSchema": {
+          "properties": {
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "model": {
+              "type": "string"
+            },
+            "reference_image_names": {
+              "type": "string"
+            },
+            "reference_video_names": {
+              "type": "string"
+            },
+            "duration": {
+              "type": [
+                "integer",
+                "string"
+              ]
+            },
+            "resolution": {
+              "type": "string"
+            },
+            "aspect_ratio": {
+              "type": "string"
+            },
+            "generate_audio": {
+              "type": "boolean"
+            },
+            "seed": {
+              "type": "integer"
+            },
+            "image_mode": {
+              "type": "string"
+            },
+            "prompt_expansion_mode": {
+              "type": "string"
+            },
+            "user_requested": {
+              "type": "boolean",
+              "const": true,
+              "description": "The user explicitly requested this output."
+            }
+          },
+          "required": [
+            "prompt",
+            "user_requested"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "queue_video_gen",
+        "title": "Queue video generation"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "existing_job_queue_price",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true,
+          "readOnlyHint": false,
+          "title": "Queue video upscaling"
+        },
+        "description": "Upscale a Moodboard video using Mixar’s generation queue. Check get_video_upscale_params for availability and allowed model values. Submits one job and returns before completion.\nMixar credits: free call; the queued job is billed at its generation price.",
+        "inputSchema": {
+          "properties": {
+            "video_name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "model": {
+              "type": "string"
+            },
+            "prompt": {
+              "type": "string"
+            },
+            "upscale_factor": {
+              "type": [
+                "number",
+                "string"
+              ]
+            },
+            "creativity": {
+              "type": [
+                "number",
+                "string"
+              ]
+            },
+            "user_requested": {
+              "type": "boolean",
+              "const": true,
+              "description": "The user explicitly requested this output."
+            }
+          },
+          "required": [
+            "video_name",
+            "user_requested"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "queue_video_upscale",
+        "title": "Queue video upscaling"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "existing_job_queue_price",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "generation"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": true,
+          "readOnlyHint": false,
+          "title": "Queue splat world generation"
+        },
+        "description": "Generate a Gaussian splat environment using Mixar’s generation queue. Check get_world_labs_params for availability and allowed model values. Submits one job and returns before completion.\nMixar credits: free call; the queued job is billed at its generation price.",
+        "inputSchema": {
+          "properties": {
+            "prompt": {
+              "type": "string"
+            },
+            "image_name": {
+              "type": "string"
+            },
+            "model": {
+              "type": "string"
+            },
+            "mode": {
+              "type": "string"
+            },
+            "lod": {
+              "type": "string"
+            },
+            "user_requested": {
+              "type": "boolean",
+              "const": true,
+              "description": "The user explicitly requested this output."
+            }
+          },
+          "required": [
+            "user_requested"
+          ],
+          "type": "object",
+          "additionalProperties": false,
+          "anyOf": [
+            {
+              "required": [
+                "prompt"
+              ],
+              "properties": {
+                "prompt": {
+                  "minLength": 1
+                }
+              }
+            },
+            {
+              "required": [
+                "image_name"
+              ],
+              "properties": {
+                "image_name": {
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        },
+        "name": "queue_world_labs",
+        "title": "Queue splat world generation"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "materials"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": false,
+          "readOnlyHint": false,
+          "title": "Remove a paint layer"
+        },
+        "description": "Remove a layer from the paint layer stack.\n\nPermanently deletes the specified layer and all of its masks. This action\ncannot be undone. Call get_paint_layer_stack first to verify the\ncorrect layer_index before removing.\n\nArgs:\n    layer_index: 0-based index of the layer to remove. Use -1 to remove\n        the currently active layer. Call get_paint_layer_stack to\n        find the correct index.\n    object_name: Target object name. Leave empty to use the currently\n        active/selected object.\n\nReturns:\n    The removed layer's name and the remaining layer count.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "layer_index": {
+              "default": -1,
+              "type": "integer"
+            },
+            "object_name": {
+              "default": "",
+              "type": "string"
+            }
+          },
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "remove_paint_layer",
+        "title": "Remove a paint layer"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "rules"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": false,
+          "readOnlyHint": false,
+          "title": "Delete a saved rule"
+        },
+        "description": "Permanently delete the rule with this stable ID, only at the user's request.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "rule_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "rule_id"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "remove_rule",
+        "title": "Delete a saved rule"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "delivery"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": false,
+          "readOnlyHint": false,
+          "title": "Render a scene image"
+        },
+        "description": "Start a user-requested scene image render; the desktop adds the packed PNG to\nMoodboard when finished. For quick visual verification use render_viewport.\nReturns a start receipt immediately, not the finished image. The desktop owns\nprogress, cancellation and delivery. Tell the user the image will appear in\nMoodboard and finish the request; do not poll the queue or submit another render.\nOnce the user confirms completion, find the result with list_moodboard_images\nand inspect it with inspect_moodboard_image.\n\nUses the scene's active camera, current frame, lighting, materials and render\nsettings. Finish all scene edits first: Mixar refuses scene scripts while it\nrenders. engine: '' (keep current) | 'eevee' | 'cycles'; samples: 0 (keep current)\nor 1..4096; width/height: both 0 (keep current) or both 1..16384. label is an\noptional Moodboard caption.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "engine": {
+              "default": "",
+              "type": "string"
+            },
+            "samples": {
+              "default": 0,
+              "type": "integer"
+            },
+            "width": {
+              "default": 0,
+              "type": "integer"
+            },
+            "height": {
+              "default": 0,
+              "type": "integer"
+            },
+            "label": {
+              "default": "",
+              "type": "string"
+            }
+          },
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "render_scene_image",
+        "title": "Render a scene image"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "delivery"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": false,
+          "readOnlyHint": false,
+          "title": "Render the animation to video"
+        },
+        "description": "Start rendering the scene's existing animation to MP4 with its camera,\nmaterials and lighting; the desktop adds the video to Moodboard when finished.\nThis is native scene rendering. Returns a start receipt immediately, not the\nfinished clip. The desktop owns progress, cancellation and delivery. Tell the\nuser the clip will appear in Moodboard and finish the request; do not poll the\nqueue or submit another render. Once the user confirms completion, find the\nVIDEO result with list_moodboard_images and review it with view_moodboard_video.\n\nFinish all scene edits first: Mixar refuses scene scripts while it renders.\nengine: '' (keep current) | 'eevee' | 'cycles'; samples: 0 (keep current) or\n1..4096; width/height: both 0 (scene size) or both 1..16384; frame_start/frame_end:\nboth omitted (scene range) or start < end; fps: 0 (scene FPS) or 1..240. label is\nan optional Moodboard caption.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "engine": {
+              "default": "",
+              "type": "string"
+            },
+            "samples": {
+              "default": 0,
+              "type": "integer"
+            },
+            "width": {
+              "default": 0,
+              "type": "integer"
+            },
+            "height": {
+              "default": 0,
+              "type": "integer"
+            },
+            "label": {
+              "default": "",
+              "type": "string"
+            },
+            "frame_start": {
+              "default": null,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "frame_end": {
+              "default": null,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "fps": {
+              "default": 0,
+              "type": "integer"
+            }
+          },
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "render_scene_video",
+        "title": "Render the animation to video"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "verify",
+          "anthropic/alwaysLoad": true
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": false,
+          "openWorldHint": false,
+          "readOnlyHint": false,
+          "title": "Capture the viewport"
+        },
+        "description": "Capture the scene: image ref + object/bounds summary.\n    engine='auto': client-selected fast/final preview engine.\n    quality='fast': neutral-world viewport from `view` (hero = 3/4);\n    focus_objects isolates named objects and touching neighbors;\n    focus_point+focus_radius is a close-up.\n    quality='final': background render at width x height from the scene camera\n    (no view/focus); leave engine='auto' unless a specific engine is needed;\n    rerender if scene_advanced.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "width": {
+              "default": 1024,
+              "type": "integer"
+            },
+            "height": {
+              "default": 768,
+              "type": "integer"
+            },
+            "view": {
+              "default": "camera",
+              "enum": [
+                "camera",
+                "hero",
+                "top",
+                "front",
+                "mark"
+              ],
+              "type": "string"
+            },
+            "focus_point": {
+              "default": null,
+              "items": {
+                "type": "number"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "focus_radius": {
+              "default": 12.0,
+              "type": "number"
+            },
+            "focus_objects": {
+              "default": null,
+              "items": {
+                "type": "string"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "include_touching": {
+              "default": true,
+              "type": "boolean"
+            },
+            "engine": {
+              "default": "auto",
+              "enum": [
+                "auto",
+                "splat",
+                "eevee",
+                "cycles"
+              ],
+              "type": "string"
+            },
+            "quality": {
+              "default": "fast",
+              "enum": [
+                "fast",
+                "final"
+              ],
+              "type": "string"
+            }
+          },
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "render_viewport",
+        "title": "Capture the viewport"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "scene"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "List top-level objects"
+        },
+        "description": "Return the top-level objects in the scene graph.\n\n    These are the natural entry points for drilling into object assemblies with\n    children, descendants, and describe_object.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {},
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "roots",
+        "title": "List top-level objects"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "scene",
+          "anthropic/alwaysLoad": true
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get the scene hierarchy"
+        },
+        "description": "The ENTIRE outliner hierarchy in ONE call: every root object with its\n    nested children (name + type per node, material names on meshes).\n\n    Use this INSTEAD of per-object `children`/`descendants` calls whenever you\n    need to survey more than a couple of objects (planning scene-wide\n    texturing, edits, or placement) — one call replaces dozens, and the\n    `materials` field shows at a glance which meshes are still bare. Follow up\n    with `get_object_details`/`inspect_assembly` only for the few objects that\n    need bounds or mesh stats.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {},
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "scene_hierarchy",
+        "title": "Get the scene hierarchy"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "scene",
+          "anthropic/alwaysLoad": true
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get a scene overview"
+        },
+        "description": "Compact scene orientation. Call first.\n\n    Returns active object, selection, mode, frame/range, camera, units, object\n    counts, total mesh complexity, and capped top-level roots with type,\n    visibility, role, location, evaluated bounds, and child count.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {},
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "scene_overview",
+        "title": "Get a scene overview"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "assets"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": true,
+          "readOnlyHint": true,
+          "title": "Search the asset library"
+        },
+        "description": "Search the user's own trained 3D asset library by appearance before modelling\nan object they may already own. Pass one short form-plus-material phrase per\nplanned object, batched in one call, e.g. [\"wooden dining chair\", \"brass floor\nlamp\"]. Results come back in input order, ranked by visual similarity:\n- matched (one candidate, or auto_selected): append it with append_library_asset.\n- ambiguous (2+ close candidates): show the candidates to the user to choose.\n- near_misses only: ask the user before importing; never import one yourself.\n- neither: build the object. no_library: nothing has been trained yet; do not\n  search again in this task.\nAsset names are file labels, not content: rely on these results, never on\nreading names.\n\nArgs:\n    queries: Short phrases, one per object.\n    threshold: Match cutoff 0-1; omit to use the user's setting.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "queries": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "threshold": {
+              "default": null,
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "queries"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "search_asset_library",
+        "title": "Search the asset library"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "docs"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": true,
+          "readOnlyHint": true,
+          "title": "Search Mixar documentation"
+        },
+        "description": "Semantic search over Mixar and Blender documentation. Use when you\nneed information about Mixar features, UV workflows, texturing,\nBlender concepts, or UI panels. Describe what you need in natural\nlanguage.\n\nArgs:\n    query: Natural language description of the information needed.\n    k: Number of documentation chunks to return (1-10).\n    score_threshold: Minimum similarity score 0-1 (lower = more results).\n    max_tokens: Maximum total tokens across all chunks (capped).\n\nReturns:\n    Formatted documentation excerpts, or an error message.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "k": {
+              "default": 5,
+              "type": "integer"
+            },
+            "score_threshold": {
+              "default": 0.3,
+              "type": "number"
+            },
+            "max_tokens": {
+              "default": 3000,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "search_documentation",
+        "title": "Search Mixar documentation"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "materials"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": false,
+          "readOnlyHint": false,
+          "title": "Set a paint layer channel value"
+        },
+        "description": "Set a uniform scalar value for one PBR channel on a Mixar Paint layer, replacing\nwhat that channel would otherwise compute. The main way to control Roughness and\nMetallic on fill layers. Meant for VALUE channels; the channel's override type\nmust be OVERRIDE to take effect. Find channel indices with get_paint_channels and\nlayer indices with get_paint_layer_stack.\n\nArgs:\n    layer_index: 0-based layer index, or -1 for the active layer.\n    channel_index: PBR channel index from get_paint_channels.\n    override_value: 0.0-1.0. Roughness: 0 mirror-smooth, 1 fully rough.\n        Metallic: 0 dielectric, 1 fully metallic.\n    object_name: Target object name. Empty uses the active object.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "layer_index": {
+              "default": -1,
+              "type": "integer"
+            },
+            "channel_index": {
+              "default": 0,
+              "type": "integer"
+            },
+            "override_value": {
+              "default": 0.5,
+              "type": "number"
+            },
+            "object_name": {
+              "default": "",
+              "type": "string"
+            }
+          },
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "set_layer_channel_override",
+        "title": "Set a paint layer channel value"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "materials"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": false,
+          "readOnlyHint": false,
+          "title": "Edit paint layer parameters"
+        },
+        "description": "Edit layer-level parameters in the Mixar Paint layer stack.\n\nUse this after get_paint_layer_stack when the user asks to adjust an\nexisting material/layer rather than regenerate it.\n\nCommon requests:\n    - \"make the material scale larger/smaller\" -> set uniform_scale.\n      Higher uniform_scale values repeat/tile the material more densely;\n      lower values make the texture pattern larger.\n    - \"make this layer more subtle\" -> set opacity.\n    - \"offset/move the texture\" -> set translation_x/y/z.\n    - \"stretch texture only on one axis\" -> set scale_x/y/z.\n\nArgs:\n    layer_index: 0-based layer index from get_paint_layer_stack, or -1\n        for the active layer.\n    object_name: Target object name. Empty string uses the active object.\n    name: Optional new layer name.\n    visible: True/False to show or hide the layer.\n    opacity: Layer opacity from 0.0 to 1.0.\n    blend_type: Linked layer blend mode, e.g. \"MIX\", \"MULTIPLY\",\n        \"OVERLAY\", \"SCREEN\", \"ADD\".\n    blend_linked: Whether the layer uses one linked blend mode for all\n        channels.\n    uniform_scale: Uniform texture scale/tiling value. Use for normal\n        \"change material scale\" requests.\n    enable_uniform_scale: Toggle uniform scale mode.\n    scale_x/scale_y/scale_z: Per-axis texture scale values. Supplying any\n        disables uniform scale.\n    translation_x/translation_y/translation_z: Texture offset values.\n    rotation_x/rotation_y/rotation_z: Texture rotation values in radians.\n    texcoord_type: Coordinate type such as \"UV\", \"GENERATED\", \"OBJECT\",\n        \"DECAL\".\n    projection_type/projection_axis/projection_blend/projection_hardness:\n        Projection settings shown in the layer stack when available.\n    uv_extension: UV wrap mode such as \"REPEAT\", \"EXTEND\", or \"CLIP\".\n    uv_name: UV map name to use.\n\nReturns:\n    The changed layer with before/after editable parameter snapshots.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "layer_index": {
+              "default": -1,
+              "type": "integer"
+            },
+            "object_name": {
+              "default": "",
+              "type": "string"
+            },
+            "name": {
+              "default": "",
+              "type": "string"
+            },
+            "visible": {
+              "default": null,
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "opacity": {
+              "default": null,
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "blend_type": {
+              "default": "",
+              "type": "string"
+            },
+            "blend_linked": {
+              "default": null,
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "uniform_scale": {
+              "default": null,
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "enable_uniform_scale": {
+              "default": null,
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "scale_x": {
+              "default": null,
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "scale_y": {
+              "default": null,
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "scale_z": {
+              "default": null,
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "translation_x": {
+              "default": null,
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "translation_y": {
+              "default": null,
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "translation_z": {
+              "default": null,
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "rotation_x": {
+              "default": null,
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "rotation_y": {
+              "default": null,
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "rotation_z": {
+              "default": null,
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "texcoord_type": {
+              "default": "",
+              "type": "string"
+            },
+            "projection_type": {
+              "default": "",
+              "type": "string"
+            },
+            "projection_axis": {
+              "default": "",
+              "type": "string"
+            },
+            "projection_blend": {
+              "default": null,
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "projection_hardness": {
+              "default": null,
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "uv_extension": {
+              "default": "",
+              "type": "string"
+            },
+            "uv_name": {
+              "default": "",
+              "type": "string"
+            }
+          },
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "set_paint_layer_parameters",
+        "title": "Edit paint layer parameters"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "materials"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": false,
+          "readOnlyHint": false,
+          "title": "Show or hide a paint layer"
+        },
+        "description": "Toggle the visibility of a layer on or off.\n\nHidden layers are excluded from the composite but remain in the stack.\nUseful for previewing individual layer effects without deleting layers.\n\nArgs:\n    layer_index: 0-based layer index, or -1 for the active layer.\n    object_name: Target object name. Empty string uses the active object.\n\nReturns:\n    The toggled layer's name and its new visibility state.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "layer_index": {
+              "default": -1,
+              "type": "integer"
+            },
+            "object_name": {
+              "default": "",
+              "type": "string"
+            }
+          },
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "toggle_layer_visibility",
+        "title": "Show or hide a paint layer"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "rules"
+        },
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": false,
+          "openWorldHint": false,
+          "readOnlyHint": false,
+          "title": "Update a saved rule"
+        },
+        "description": "Change only the requested fields of the saved rule with this ID. Disable with enabled=false.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "rule_id": {
+              "type": "string"
+            },
+            "text": {
+              "default": null,
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "enabled": {
+              "default": null,
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "scope": {
+              "default": null,
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "rule_id"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "update_rule",
+        "title": "Update a saved rule"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "verify"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": false,
+          "openWorldHint": false,
+          "readOnlyHint": false,
+          "title": "View stored images"
+        },
+        "description": "Show stored Mixar images again: viewport captures, renders, Moodboard images and\ncrops. Pass image_id, or image_ids to compare several in one call (at most four\nimages are returned per call). Copy ids from the [image ref:...] markers in\nearlier results. Images are snapshots: after changing the scene, capture again\nwith render_viewport instead of reopening an old image.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "image_id": {
+              "default": null,
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "image_ids": {
+              "default": null,
+              "items": {
+                "type": "string"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            }
+          },
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "view_image",
+        "title": "View stored images"
+      },
+      {
+        "_meta": {
+          "mixar/billing": {
+            "invocation": "free",
+            "default_invocation_credits": 0,
+            "generation": "none",
+            "failed_invocation": "refunded"
+          },
+          "mixar/domain": "moodboard"
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": false,
+          "openWorldHint": false,
+          "readOnlyHint": false,
+          "title": "Watch a Moodboard video"
+        },
+        "description": "Watch a Moodboard VIDEO (e.g. a clip render_scene_video delivered, or a user's\n    reference clip) as 1-8 evenly spaced frames between start_s and end_s (default: the\n    whole clip): returns duration, fps and size, then one [image ref:…] frame per line\n    labelled with its timestamp. Narrow the range to look closer; stills use\n    inspect_moodboard_image.\nMixar credits: free.",
+        "inputSchema": {
+          "properties": {
+            "image_name": {
+              "type": "string"
+            },
+            "start_s": {
+              "default": null,
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "end_s": {
+              "default": null,
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "frames": {
+              "default": 6,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "image_name"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "view_moodboard_video",
+        "title": "Watch a Moodboard video"
+      }
+    ]
+  }
+}
