@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-12",
+  "package_version": "0.2.3",
+  "package_commit": "68b35524a815ab2c0633aad70219fc2580ef2140",
+  "launcher": "bin/mixar-mcp and .mcp.json are unchanged since 0.2.2; the captures started the launcher from 987d146579b8fe0109e6d4dccf292ce53308fdf5.",
+  "desktop_version": "4.5.10",
+  "desktop_public_release": {
+    "repo": "Mixar-AI/mixar-app",
+    "tag": "v4.5.10",
+    "commit": "1819ca2e6355767f57670a9169d2c2a433afe21e",
+    "connector_source": "src/scripts/mixar/modules/mcp_bridge",
+    "connector_git_tree": "c67a4b13c3b705b578ff22d2a8d61ee2ebe0b8c6",
+    "tested_build_tree_identical": true
+  },
+  "backend_version": "3.3.24",
+  "backend_release_commit": "1641db2db419e542fc7d40bbb0776d3de4ec415c",
+  "production": {
+    "backend_health_version": "3.3.24",
+    "desktop_release_published": "2026-12-11",
+    "note": "No capture was taken through an installed production app for 0.2.3. The files in this folder come from the isolated run below."
+  },
+  "isolated_qa": {
+    "platform": "Linux x86_64, GPU sandbox",
+    "harness_commit": "59fb1c777e405e7efe89552fbefcd44c82d67a90",
+    "runtime": "Mixar built from the 4.5.10 release branch at its release tag, with a disposable PostgreSQL/Redis backend running main at 3.3.24. Analytics were forwarded to a local sink in place of PostHog.",
+    "client_info": "codex-mcp-client 0.160.0",
+    "ui_off": {
+      "tools": 112,
+      "queue_tools": 21,
+      "read_only_tools": 59,
+      "ui_observe_listed": false,
+      "ui_act_listed": false,
+      "ui_wait_listed": false,
+      "ui_tools_suggested_by_catalog": false,
+      "ui_observe_refused": true,
+      "read_agent_history_listed": false,
+      "tools_list_sha256": "637554530778ce8ea4f2975af956662be1f8cbd30be39d0e74347d8479bccb59"
+    },
+    "ui_on": {
+      "tools": 115,
+      "queue_tools": 21,
+      "read_only_tools": 61,
+      "ui_observe_listed": true,
+      "ui_act_listed": true,
+      "ui_wait_listed": true,
+      "read_agent_history_listed": false,
+      "tools_list_sha256": "48f652b30b5bdbb8fc7833f6b7619728ae59a83726076d8f6be9b59c1259d67d"
+    },
+    "read_agent_history": {
+      "listed": false,
+      "named_by_catalog": false,
+      "direct_call": "refused: Unknown Mixar tool"
+    },
+    "analytics": {
+      "case": "CONNECT-23 (mixar-qa-harness mcp_usage_analytics_e2e)",
+      "runs": 2,
+      "checks_passed": "17 of 17 in each run",
+      "per_operation_connection": {
+        "read_only_tools_called": "59 of 61",
+        "read_only_events_desktop": 0,
+        "read_only_events_backend": 0
+      },
+      "not_called": [
+        "search_asset_library",
+        "search_documentation"
+      ],
+      "refused_calls_events": 0,
+      "share_usage_data_off_events": 0,
+      "state_changing_events": {
+        "execute_bpy_script": 2,
+        "mixar_scene_new": 1,
+        "mixar_scene_close": 1,
+        "mixar_ui_context": 1
+      }
+    },
+    "not_run": "The database-hash read-only replay (scenarios/review_read_only.py) was not rerun for 0.2.3. It needs its own fixture backend."
+  },
+  "archive_sha256": {
+    "mixar-openai-0.2.3-linux.zip": "397d7edd79c08b0a8275adcdf7a6ef19089c8768e0ef076fb35772af32810f02",
+    "mixar-openai-0.2.3-macos.zip": "397d7edd79c08b0a8275adcdf7a6ef19089c8768e0ef076fb35772af32810f02",
+    "mixar-openai-0.2.3-windows.zip": "9b67d2d3de89295c6db97feb34415665d088b15558ff47d81e72a2cbf277b578"
+  }
+}

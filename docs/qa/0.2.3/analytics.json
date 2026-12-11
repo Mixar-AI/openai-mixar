@@ -1,0 +1,402 @@
+[
+  {
+    "run": "run1",
+    "runner_status": "needs_review",
+    "runner_reason": "state checks passed; inspect screenshots against the case contract",
+    "seconds": 197.439,
+    "checks_passed": 17,
+    "checks_total": 17,
+    "checks": {
+      "operations.read_only_tools_send_no_event": true,
+      "operations.not_offered_tools_are_refused": true,
+      "operations.not_offered_tools_send_no_event": true,
+      "operations.state_changing_tools_send_one_event_each": true,
+      "operations.share_usage_data_off_sends_no_event": true,
+      "plain.read_only_tools_send_no_event": true,
+      "plain.not_offered_tools_are_refused": true,
+      "plain.not_offered_tools_send_no_event": true,
+      "plain.state_changing_tools_send_one_event_each": true,
+      "plain.share_usage_data_off_sends_no_event": true,
+      "unchosen.operations.no_interface_input_tool_before_an_app_is_chosen": true,
+      "unchosen.operations.control_tools_appear_once_the_app_is_chosen": true,
+      "unchosen.operations.the_second_app_was_only_asked_for_its_health": true,
+      "unchosen.plain.no_interface_input_tool_before_an_app_is_chosen": true,
+      "unchosen.plain.control_tools_appear_once_the_app_is_chosen": true,
+      "unchosen.plain.the_second_app_was_only_asked_for_its_health": true,
+      "no_generation_job_or_submission": true
+    },
+    "observed_surfaces": [
+      "desktop",
+      "backend"
+    ],
+    "backend_events": "read from the sink at http://qa-backend:9911/events",
+    "connections": {
+      "operations": {
+        "client_info": {
+          "name": "codex-mcp-client",
+          "version": "0.160.0"
+        },
+        "launcher_flags": [
+          "--generation-operations"
+        ],
+        "tools_listed": 115,
+        "read_only_tools_advertised": 61,
+        "read_only_tools_called": 59,
+        "read_only_tools_not_called": [
+          "search_asset_library",
+          "search_documentation"
+        ],
+        "read_only_mcp_tool_called_events": {
+          "desktop": 0,
+          "backend": 0
+        },
+        "refused_not_offered_calls": {
+          "read_agent_history": "Mixar rejected the tool call: Unknown Mixar tool",
+          "qa_connect22_no_such_tool": "Mixar rejected the tool call: Unknown Mixar tool",
+          "enqueue_generation": "Mixar rejected the tool call: Unknown Mixar tool"
+        },
+        "refused_calls_events": {
+          "desktop": 0,
+          "backend": 0
+        },
+        "state_changing_events": {
+          "backend:execute_bpy_script": 2,
+          "desktop:mixar_scene_close": 1,
+          "desktop:mixar_scene_new": 1,
+          "desktop:mixar_ui_context": 1
+        },
+        "state_changing_event_rows": [
+          {
+            "surface": "desktop",
+            "tool": "mixar_scene_new",
+            "status": "ok",
+            "client": "codex"
+          },
+          {
+            "surface": "desktop",
+            "tool": "mixar_scene_close",
+            "status": "ok",
+            "client": "codex"
+          },
+          {
+            "surface": "desktop",
+            "tool": "mixar_ui_context",
+            "status": "ok",
+            "client": "codex"
+          },
+          {
+            "surface": "backend",
+            "tool": "execute_bpy_script",
+            "status": "ok",
+            "client": "codex"
+          },
+          {
+            "surface": "backend",
+            "tool": "execute_bpy_script",
+            "status": "invalid_arguments",
+            "client": "codex"
+          }
+        ],
+        "share_usage_data_off": {
+          "reads": 4,
+          "state_changing_calls": 5,
+          "events": {
+            "desktop": 0,
+            "backend": 0
+          }
+        }
+      },
+      "plain": {
+        "client_info": {
+          "name": "mixar-qa-harness-hide-media",
+          "version": "1"
+        },
+        "launcher_flags": [],
+        "tools_listed": 75,
+        "read_only_tools_advertised": 47,
+        "read_only_tools_called": 45,
+        "read_only_tools_not_called": [
+          "search_asset_library",
+          "search_documentation"
+        ],
+        "read_only_mcp_tool_called_events": {
+          "desktop": 0,
+          "backend": 0
+        },
+        "refused_not_offered_calls": {
+          "read_agent_history": "Mixar rejected the tool call: Unknown Mixar tool",
+          "qa_connect22_no_such_tool": "Mixar rejected the tool call: Unknown Mixar tool",
+          "queue_image_gen": "Mixar rejected the tool call: Unknown Mixar tool"
+        },
+        "refused_calls_events": {
+          "desktop": 0,
+          "backend": 0
+        },
+        "state_changing_events": {
+          "backend:execute_bpy_script": 2,
+          "desktop:mixar_scene_close": 1,
+          "desktop:mixar_scene_new": 1,
+          "desktop:mixar_ui_context": 1
+        },
+        "state_changing_event_rows": [
+          {
+            "surface": "desktop",
+            "tool": "mixar_scene_new",
+            "status": "ok",
+            "client": "other"
+          },
+          {
+            "surface": "desktop",
+            "tool": "mixar_scene_close",
+            "status": "ok",
+            "client": "other"
+          },
+          {
+            "surface": "desktop",
+            "tool": "mixar_ui_context",
+            "status": "ok",
+            "client": "other"
+          },
+          {
+            "surface": "backend",
+            "tool": "execute_bpy_script",
+            "status": "ok",
+            "client": "other"
+          },
+          {
+            "surface": "backend",
+            "tool": "execute_bpy_script",
+            "status": "invalid_arguments",
+            "client": "other"
+          }
+        ],
+        "share_usage_data_off": {
+          "reads": 4,
+          "state_changing_calls": 5,
+          "events": {
+            "desktop": 0,
+            "backend": 0
+          }
+        }
+      }
+    },
+    "jobs_and_submissions": {
+      "new_jobs": [],
+      "caught": []
+    },
+    "share_usage_data": {
+      "before": true,
+      "restored_to": true
+    },
+    "connect_preferences": {
+      "before": {
+        "mcp_enabled": false,
+        "mcp_ui_control": false
+      },
+      "restored_to": {
+        "mcp_enabled": false,
+        "mcp_ui_control": false
+      }
+    }
+  },
+  {
+    "run": "run2",
+    "runner_status": "needs_review",
+    "runner_reason": "state checks passed; inspect screenshots against the case contract",
+    "seconds": 188.22,
+    "checks_passed": 17,
+    "checks_total": 17,
+    "checks": {
+      "operations.read_only_tools_send_no_event": true,
+      "operations.not_offered_tools_are_refused": true,
+      "operations.not_offered_tools_send_no_event": true,
+      "operations.state_changing_tools_send_one_event_each": true,
+      "operations.share_usage_data_off_sends_no_event": true,
+      "plain.read_only_tools_send_no_event": true,
+      "plain.not_offered_tools_are_refused": true,
+      "plain.not_offered_tools_send_no_event": true,
+      "plain.state_changing_tools_send_one_event_each": true,
+      "plain.share_usage_data_off_sends_no_event": true,
+      "unchosen.operations.no_interface_input_tool_before_an_app_is_chosen": true,
+      "unchosen.operations.control_tools_appear_once_the_app_is_chosen": true,
+      "unchosen.operations.the_second_app_was_only_asked_for_its_health": true,
+      "unchosen.plain.no_interface_input_tool_before_an_app_is_chosen": true,
+      "unchosen.plain.control_tools_appear_once_the_app_is_chosen": true,
+      "unchosen.plain.the_second_app_was_only_asked_for_its_health": true,
+      "no_generation_job_or_submission": true
+    },
+    "observed_surfaces": [
+      "desktop",
+      "backend"
+    ],
+    "backend_events": "read from the sink at http://qa-backend:9911/events",
+    "connections": {
+      "operations": {
+        "client_info": {
+          "name": "codex-mcp-client",
+          "version": "0.160.0"
+        },
+        "launcher_flags": [
+          "--generation-operations"
+        ],
+        "tools_listed": 115,
+        "read_only_tools_advertised": 61,
+        "read_only_tools_called": 59,
+        "read_only_tools_not_called": [
+          "search_asset_library",
+          "search_documentation"
+        ],
+        "read_only_mcp_tool_called_events": {
+          "desktop": 0,
+          "backend": 0
+        },
+        "refused_not_offered_calls": {
+          "read_agent_history": "Mixar rejected the tool call: Unknown Mixar tool",
+          "qa_connect22_no_such_tool": "Mixar rejected the tool call: Unknown Mixar tool",
+          "enqueue_generation": "Mixar rejected the tool call: Unknown Mixar tool"
+        },
+        "refused_calls_events": {
+          "desktop": 0,
+          "backend": 0
+        },
+        "state_changing_events": {
+          "backend:execute_bpy_script": 2,
+          "desktop:mixar_scene_close": 1,
+          "desktop:mixar_scene_new": 1,
+          "desktop:mixar_ui_context": 1
+        },
+        "state_changing_event_rows": [
+          {
+            "surface": "desktop",
+            "tool": "mixar_scene_new",
+            "status": "ok",
+            "client": "codex"
+          },
+          {
+            "surface": "desktop",
+            "tool": "mixar_scene_close",
+            "status": "ok",
+            "client": "codex"
+          },
+          {
+            "surface": "desktop",
+            "tool": "mixar_ui_context",
+            "status": "ok",
+            "client": "codex"
+          },
+          {
+            "surface": "backend",
+            "tool": "execute_bpy_script",
+            "status": "ok",
+            "client": "codex"
+          },
+          {
+            "surface": "backend",
+            "tool": "execute_bpy_script",
+            "status": "invalid_arguments",
+            "client": "codex"
+          }
+        ],
+        "share_usage_data_off": {
+          "reads": 4,
+          "state_changing_calls": 5,
+          "events": {
+            "desktop": 0,
+            "backend": 0
+          }
+        }
+      },
+      "plain": {
+        "client_info": {
+          "name": "mixar-qa-harness-hide-media",
+          "version": "1"
+        },
+        "launcher_flags": [],
+        "tools_listed": 75,
+        "read_only_tools_advertised": 47,
+        "read_only_tools_called": 45,
+        "read_only_tools_not_called": [
+          "search_asset_library",
+          "search_documentation"
+        ],
+        "read_only_mcp_tool_called_events": {
+          "desktop": 0,
+          "backend": 0
+        },
+        "refused_not_offered_calls": {
+          "read_agent_history": "Mixar rejected the tool call: Unknown Mixar tool",
+          "qa_connect22_no_such_tool": "Mixar rejected the tool call: Unknown Mixar tool",
+          "queue_image_gen": "Mixar rejected the tool call: Unknown Mixar tool"
+        },
+        "refused_calls_events": {
+          "desktop": 0,
+          "backend": 0
+        },
+        "state_changing_events": {
+          "backend:execute_bpy_script": 2,
+          "desktop:mixar_scene_close": 1,
+          "desktop:mixar_scene_new": 1,
+          "desktop:mixar_ui_context": 1
+        },
+        "state_changing_event_rows": [
+          {
+            "surface": "desktop",
+            "tool": "mixar_scene_new",
+            "status": "ok",
+            "client": "other"
+          },
+          {
+            "surface": "desktop",
+            "tool": "mixar_scene_close",
+            "status": "ok",
+            "client": "other"
+          },
+          {
+            "surface": "desktop",
+            "tool": "mixar_ui_context",
+            "status": "ok",
+            "client": "other"
+          },
+          {
+            "surface": "backend",
+            "tool": "execute_bpy_script",
+            "status": "ok",
+            "client": "other"
+          },
+          {
+            "surface": "backend",
+            "tool": "execute_bpy_script",
+            "status": "invalid_arguments",
+            "client": "other"
+          }
+        ],
+        "share_usage_data_off": {
+          "reads": 4,
+          "state_changing_calls": 5,
+          "events": {
+            "desktop": 0,
+            "backend": 0
+          }
+        }
+      }
+    },
+    "jobs_and_submissions": {
+      "new_jobs": [],
+      "caught": []
+    },
+    "share_usage_data": {
+      "before": true,
+      "restored_to": true
+    },
+    "connect_preferences": {
+      "before": {
+        "mcp_enabled": false,
+        "mcp_ui_control": false
+      },
+      "restored_to": {
+        "mcp_enabled": false,
+        "mcp_ui_control": false
+      }
+    }
+  }
+]

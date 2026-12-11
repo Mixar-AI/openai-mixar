@@ -1,5 +1,21 @@
 # Verification
 
+## Plugin 0.2.3 on released Mixar 4.5.10 and backend 3.3.24
+
+Plugin 0.2.3 requires Mixar Desktop 4.5.10. That release and backend 3.3.24 address the three findings from the latest desktop review. The launcher and `.mcp.json` are unchanged from 0.2.2.
+
+The checks ran on December 11 in an isolated Linux QA sandbox. The app was built from the 4.5.10 release, whose connector source is identical to the public [mixar-app v4.5.10](https://github.com/Mixar-AI/mixar-app/tree/v4.5.10) tag (`1819ca2e6355767f57670a9169d2c2a433afe21e`). The backend was a disposable copy of 3.3.24 that forwarded analytics to a local sink. The client identified as `codex-mcp-client`. [Revisions, counts and archive hashes](docs/qa/0.2.3/release-smoke.json)
+
+| Finding | Result on 4.5.10 and 3.3.24 | Evidence |
+| --- | --- | --- |
+| Read-only tools sent analytics | 59 of the 61 advertised read-only tools were called on the per-operation connection, twice. They produced no `mcp.tool_called` event from the desktop or the backend. Refused calls produced none. With Share Usage Data off, nothing was sent. State-changing tools still sent one event per call. | [Analytics checks](docs/qa/0.2.3/analytics.json) |
+| The catalog listed interface tools while interface control was off | With interface control off, `mixar_ui_observe`, `mixar_ui_act` and `mixar_ui_wait` are absent from `tools/list` (112 tools) and from every `mixar_tool_catalog` answer, and a direct call is refused. With it on they are listed (115 tools). | [Requests and responses](docs/qa/0.2.3/review-findings.json) · [tools/list, control off](docs/qa/0.2.3/tools-list-ui-off.json) |
+| `read_agent_history` could page a user's chats | The tool is not served over MCP. It is absent from `tools/list` and the catalog, and a direct call is refused as an unknown tool. | [Requests and responses](docs/qa/0.2.3/review-findings.json) |
+
+The [full tools/list response](docs/qa/0.2.3/tools-list.json) was captured with interface control on. It has 115 tools: 21 named generation operations, their 21 parameter tools and the rest of the connected catalog. Image upscale is the operation added since 0.2.2. SHA-256 `48f652b30b5bdbb8fc7833f6b7619728ae59a83726076d8f6be9b59c1259d67d`.
+
+The two read-only tools not called are `search_asset_library` and `search_documentation`, which would have run provider searches on this backend. The database-hash read-only replay from 0.2.2 was not rerun, and no capture was taken through an installed production app. Production reported backend 3.3.24 on December 11. All three platform ZIPs passed archive validation. Native macOS and Windows host runs on 0.2.3 are outstanding.
+
 ## Plugin 0.2.2 on released Mixar 4.5.7 and backend 3.3.20
 
 On December 9 the packaged macOS launcher connected to the signed public app and production backend. With native UI control enabled it returned 114 tools, including 20 named generation operations and their 20 parameter tools. The complete response matched the QA capture byte for byte. Both generic names were refused. The live catalog marks `mixar_ui_act` destructive. Two scene listings preserved a missing session ID. [Full production tools/list](docs/qa/2026-12-07/tools-list.json) · [Release SHAs, archive hashes and UI checks](docs/qa/0.2.2/release-smoke.json)
