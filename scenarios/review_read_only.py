@@ -28,7 +28,7 @@ ARGS = {
     "mixar_call_status": {"call_id": ABSENT_CALL}, "mixar_ui_call_status": {"call_id": ABSENT_CALL},
     "mixar_guide": {"topic": "generate"}, "mixar_tool_catalog": {"domain": "generation"},
     "mixar_tool_quote": {"tool": "queue_tripo_rig"}, "poll_generation": {"job_type": "image_gen"},
-    "read_agent_history": {"role": "user"}, "mixar_ui_observe": {"image": False, "limit": 2},
+    "mixar_ui_observe": {"image": False, "limit": 2},
     "mixar_ui_wait": {"query": {"area_type": "VIEW_3D"}, "timeout": 1},
     "search_asset_library": {"queries": ["wooden crate"]},
     "search_documentation": {"query": "How do I inspect a mesh?", "k": 1},
@@ -158,7 +158,7 @@ async def replay(options):
         assert tools["mixar_ui_act"]["annotations"]["destructiveHint"]
         assert tools["mixar_scenes"]["annotations"]["readOnlyHint"]
         assert not {"enqueue_generation", "get_generation_params"}.intersection(tools)
-        assert len([n for n in tools if n.startswith("queue_")]) == 20
+        assert len([n for n in tools if n.startswith("queue_")]) == 21
         records = []
         for name, tool in tools.items():
             if not tool["annotations"]["readOnlyHint"]:
